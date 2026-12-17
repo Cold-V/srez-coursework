@@ -116,20 +116,23 @@ def ui_checks(page):
 
     def salary():
         navigate("?salary=240000")
-        verify_text(".results-count strong", 1)
-        assert "Backend-разработчик Django" in page.locator(".job-card").inner_text()
-        navigate("?salary=240001")
-        verify_text(".results-count strong", 0)
-        expect(page.locator(".empty-state")).to_be_visible()
-        return "240 000 ₽ дал одну карточку, 240 001 ₽ дал пустую выдачу"
+        verify_text(".results-count strong", 4)
+        expect(page.get_by_role("link", name="Backend-разработчик Django", exact=True)).to_be_visible()
+        navigate("?salary=240000.01")
+        verify_text(".results-count strong", 3)
+        expect(page.get_by_role("link", name="Backend-разработчик Django", exact=True)).to_have_count(0)
+        expect(page.get_by_role("link", name="Data Platform Engineer", exact=True)).to_be_visible()
+        assert "EUR" not in page.locator(".results-list").inner_text()
+        return "При 240 000 ₽/мес. 4 карточки, при 240 000,01 ₽/мес. 3; годовая EUR приведена к рублям"
 
     def zero():
         navigate("?salary=0")
-        verify_text(".results-count strong", 7)
+        verify_text(".results-count strong", 10)
+        expect(page.get_by_role("link", name="Data Quality Engineer", exact=True)).to_have_count(0)
         navigate("?salary=10000001")
         expect(page.get_by_role("alert")).to_contain_text("Проверьте значения фильтров")
         expect(page.locator(".form-field .errorlist")).to_contain_text("10000000")
-        return "Ноль принят (7 карточек), 10 000 001 отклонено с подсказкой"
+        return "Ноль принят (10 карточек), почасовая ставка исключена; 10 000 001 отклонено"
 
     def detail():
         navigate("?q=Django+Developer&source_code=jobicy")
@@ -344,7 +347,7 @@ def ui_checks(page):
 
     scenarios = [
         ("FR-08", "GUI", "Составной фильтр", "Исходный каталог", "Москва, Python", "Выбрать город и навык", "2 из 12 карточек", "Положительный", catalog),
-        ("FR-08", "GUI", "Граница зарплаты", "Есть месячный диапазон RUB", "240000 и 240001", "Сравнить выдачу на верхней границе и выше", "1 карточка, затем 0", "Граничный", salary),
+        ("FR-08", "GUI", "Граница зарплаты", "Есть месячные и годовые диапазоны", "240000 и 240000.01", "Сравнить выдачу на верхней границе и выше", "4 карточки, затем 3", "Граничный", salary),
         ("FR-08 / NFR-05", "GUI", "Границы входного фильтра", "Исходный каталог", "0 и 10000001", "Открыть обе выдачи", "Ноль принят, превышение отклонено", "Граничный, отрицательный", zero),
         ("FR-09", "GUI", "Детальная карточка", "Jobicy 00054 активна", "Django Developer", "Открыть карточку без зарплаты", "Есть заголовок и пометка неизвестной зарплаты", "Положительный", detail),
         ("NFR-01", "HTTP / роли", "Доступ гостя", "Читатель без входа", "GET /imports/, POST reserve", "Проверить меню и прямые запросы", "Два отказа 403", "Различие ролей, отрицательный", guest),

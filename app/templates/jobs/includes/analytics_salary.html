@@ -1,26 +1,27 @@
+{% load l10n %}
 <section class="chart-panel salary-panel" aria-labelledby="salary-title">
   <header class="chart-heading"><h2 id="salary-title">Медианы зарплат</h2></header>
-  <p class="salary-context">Раздельно по валюте и периоду. Налогообложение неизвестно.</p>
-  {% if comparable_salary_groups %}
   <div class="salary-groups">
-    {% for group in comparable_salary_groups %}
-      {% include 'jobs/includes/analytics_salary_group.html' %}
-    {% endfor %}
+    <section class="salary-group" data-currency="RUB" data-period="month">
+      <h3>Рубли за месяц</h3>
+      {% if stats.salary_count %}<p class="salary-value">{{ stats.median_salary }} <small>/ мес.</small></p>{% endif %}
+      <p class="salary-sample">Учтено {{ stats.salary_count }} из {{ stats.total }}.</p>
+      {% if salary_rows %}
+      <details class="chart-details"><summary>Медианы по направлениям</summary>
+        <div class="chart-details-body"><ul class="chart-list horizontal-chart">
+          {% for item in salary_rows %}
+          <li><div class="bar-label"><span>{{ item.label }}</span>
+            <strong>{{ item.value|floatformat:"-2g" }} ₽ <small>({{ item.count }} вак.)</small></strong></div>
+            <div class="bar-track" aria-hidden="true"><span style="--bar-width: {{ item.percent|unlocalize }}%"></span></div></li>
+          {% endfor %}
+        </ul></div>
+      </details>
+      {% else %}<p class="chart-empty">Сопоставимых месячных сумм нет.</p>{% endif %}
+    </section>
   </div>
-  {% else %}<p class="chart-empty">Для этой выборки нет сопоставимых месячных или годовых сумм {% if russian_details %}в RUB{% else %}в рублях и долларах{% endif %}.{% if russian_details and stats.total %} Учтено 0 из {{ stats.total }}. Исключено {{ stats.total }}.{% endif %}</p>{% endif %}
-  {% if comparable_salary_groups|length < salary_groups|length %}
-  <details class="chart-details salary-empty-groups">
-    <summary>Группы без сопоставимых сумм</summary>
-    <div class="chart-details-body">
-      <div class="salary-groups">
-        {% for group in salary_groups %}{% if not group.count %}
-          {% include 'jobs/includes/analytics_salary_group.html' %}
-        {% endif %}{% endfor %}
-      </div>
-    </div>
-  </details>
-  {% endif %}
   <details class="chart-details chart-method"><summary>Как рассчитано</summary>
-    <div class="chart-details-body"><p>Берём середину вилки или единственную указанную границу. Расчётный месяц равен годовой сумме, делённой на 12. Годовая и расчётная группы содержат одни и те же вакансии. Исключения для каждой группы включают записи без суммы и с другой валютой или периодом. Налогообложение в сохранённых данных не указано.</p></div>
+    <div class="chart-details-body"><p>Для вакансии берём середину вилки или одну указанную границу.
+      Валюту переводим в рубли по курсу Банка России с учётом номинала, годовую сумму делим на 12.
+      Почасовые суммы и суммы с неизвестным периодом в медиану не входят. Налоговая база не унифицируется.</p></div>
   </details>
 </section>

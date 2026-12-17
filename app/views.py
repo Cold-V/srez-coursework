@@ -12,7 +12,8 @@ from psycopg import errors, OperationalError, DataError
 from psycopg.types.json import Jsonb
 
 from feeds import PROFILES, SCENARIOS
-from storage import add_issue, catalog_rows, db, execute_run, get_run, select_catalog
+from live_feeds import MAX_PAGES, PAGE_SIZE
+from storage import MODE, add_issue, catalog_rows, db, execute_run, get_run, select_catalog
 from presentation.analytics import chart_data, summary as catalog_summary
 from presentation.catalog import Filters, vacancy_card
 from presentation.timeline import PERIODS, timeline_data
@@ -43,7 +44,7 @@ def role(request):
 def screen(request, template, **context):
     return render(request, template, {
         "operator": role(request), "notice": request.session.pop("notice", None),
-        "demo_mode": True, "site_header": "Срез · управление данными",
+        "demo_mode": MODE == "demo", "site_header": "Срез · управление данными",
         **context,
     })
 
@@ -71,14 +72,19 @@ def db_errors(view):
             notify(request, DATABASE_ERRORS.get(exc.sqlstate, "База данных отклонила параметры."), error=True)
             return redirect("runs")
         except OperationalError:
-            return HttpResponse("Учебная база временно недоступна. Повторите попытку.", status=503)
+            return HttpResponse("База вакансий временно недоступна. Повторите попытку.", status=503)
     return handled
 
 
 class ImportForm(forms.Form):
     source = forms.ChoiceField(label="Источник", choices=PROFILES.items())
-    variant = forms.ChoiceField(label="Ответ источника", choices=SCENARIOS.items())
-    pages = forms.IntegerField(label="Лимит страниц", min_value=1, max_value=2, initial=2)
+    pages = forms.IntegerField(label="Лимит страниц", min_value=1,
+                               max_value=2 if MODE == "demo" else MAX_PAGES, initial=2)
+    if MODE == "demo":
+        variant = forms.ChoiceField(label="Ответ источника", choices=SCENARIOS.items())
+        field_order = ("source", "variant", "pages")
+    else:
+        pages.help_text = f"До {PAGE_SIZE} публикаций на странице."
 
 
 @db_errors
@@ -126,7 +132,7 @@ def summary(request):
         ).fetchall()
 
     stats = catalog_summary(jobs)
-    charts = chart_data(jobs, salary_currencies=("RUB", "USD", "EUR"))
+    charts = chart_data(jobs)
     period = request.GET.get("period", "week")
     full = request.GET.get("timeline_range") == "full"
     period = "month" if full else period if period in PERIODS else "week"
@@ -136,14 +142,16 @@ def summary(request):
         page = 0
     publications = [(job["source_code"], job["published"], None) for job in jobs]
     timeline = timeline_data(publications, (), (), set(), period, page, "published", full)
-    timeline.update(metric="published", full=full)
+    for row in timeline["rows"]:
+        row["cells"] = row["cells"][:1]
+    timeline.update(metric="published", full=full, series=timeline["series"][:1])
 
     return screen(request, "jobs/analytics.html", active="analytics", segment=segment,
         market_counts=counts, stats=stats, timeline=timeline,
         coverage=[("Указана зарплата", stats["salary_present_count"]),
                   ("Есть дата публикации", sum(bool(job["published"]) for job in jobs))],
-        source_rows=[{"label": "Учебный набор", "count": len(jobs)}],
-        comparable_salary_groups=[group for group in charts["salary_groups"] if group["count"]],
+        source_rows=[{"label": PROFILES[code], "source": code, "count": count}
+                     for code, count in Counter(job["source_code"] for job in jobs).items()],
         **charts)
 
 
@@ -155,7 +163,7 @@ def login(request):
         password = request.POST.get("password", "")
         valid = hmac.compare_digest(password.encode(), os.environ["SREZ_DEMO_PASSWORD"].encode())
         wants_json = request.headers.get("Accept") == "application/json"
-        if username == "demo_ru_admin" and valid:
+        if username == ("demo_ru_admin" if MODE == "demo" else "local_operator") and valid:
             request.session.cycle_key()
             request.session["operator"] = True
             return JsonResponse({"redirect": reverse("runs")}) if wants_json else redirect("runs")
@@ -198,12 +206,15 @@ def reserve(request):
     if not form.is_valid():
         return journal(request, form, 400)
     values = form.cleaned_data
+    params = {"mode": MODE, "pages": values["pages"]}
+    if MODE == "demo":
+        params["variant"] = values["variant"]
     actor = int(os.environ.get("SREZ_ACTOR_ID", "1"))
     with db(True) as conn:
         source_id = conn.execute("SELECT id FROM srez.source WHERE code = %s", (values["source"],)).fetchone()["id"]
         run_id = conn.execute(
             "CALL srez.reserve_import(%s,%s,%s)",
-            (source_id, actor, Jsonb({"mode": "demo", "variant": values["variant"], "pages": values["pages"]})),
+            (source_id, actor, Jsonb(params)),
         ).fetchone()["p_run_id"]
     notify(request, f"Запуск № {run_id} добавлен в очередь.")
     return redirect("run", run_id=run_id)
@@ -222,6 +233,16 @@ def run_detail(request, run_id):
         changes = conn.execute(
             "SELECT * FROM srez.vacancy_change WHERE run_id = %s ORDER BY id", (run_id,)
         ).fetchall()
+    for change in changes:
+        field = change["field_name"]
+        if field in {"salary_min", "salary_max", "salary_currency", "salary_period", "salary_source",
+                     "fx_value", "fx_nominal", "fx_date"}:
+            change.update(old_value="—", new_value="Исходные реквизиты сохранены в БД")
+        elif field in {"salary_min_rub_month", "salary_max_rub_month"}:
+            for column in ("old_value", "new_value"):
+                amount = change[column]
+                if amount is not None:
+                    change[column] = f"{amount} ₽/мес."
     return screen(request, "run.html", run=run, status_name=status_label(run),
                   issues=issues, changes=changes, title=f"Запуск № {run_id}")
 
@@ -248,14 +269,15 @@ def run_action(request, run_id, action):
             except errors.ObjectNotInPrerequisiteState:
                 return HttpResponse("Примечание уже изменено. Откройте карточку заново.", status=409)
             message = "Примечание удалено." if note is None else "Примечание сохранено."
-        elif action == "execute" and run["status"] == "queued" and run["parameters"].get("mode") == "demo":
+        elif action == "execute" and run["status"] == "queued" and run["parameters"].get("mode") == MODE:
             status = execute_run(conn, run)
             message = f"Итог запуска: {STATUSES[status].lower()}."
         elif action == "cancel" and request.POST.get("confirm") == "yes" and run["status"] == "queued":
-            add_issue(conn, run_id, "fetch", "warning", "Учебный запуск отменён оператором")
+            add_issue(conn, run_id, "fetch", "warning",
+                      "Учебный запуск отменён оператором" if MODE == "demo" else "Запуск отменён оператором")
             conn.execute("SELECT srez.demo_transition(%s,'failed')", (run_id,))
             message = "Запуск отменён. Запись сохранена в журнале."
-        elif (action == "close" and request.POST.get("confirm") == "yes"
+        elif (MODE == "demo" and action == "close" and request.POST.get("confirm") == "yes"
               and run["status"] == "running" and run["parameters"].get("fixture") == "intl-status"):
             card = conn.execute(
                 "SELECT id FROM srez.catalog_vacancy WHERE source_code = 'jobicy' AND title = %s",

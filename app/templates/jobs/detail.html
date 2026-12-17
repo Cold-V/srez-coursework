@@ -9,7 +9,7 @@
   <h2>Карточка источника</h2>
   <dl>
     {% if job.origin == 'demo' %}
-      <dt>Условный источник</dt><dd>{{ job.source_name|default:"Учебный набор" }}</dd>
+      <dt>{% if demo_mode %}Условный источник{% else %}Источник{% endif %}</dt><dd>{{ job.source_name|default:"Учебный набор" }}</dd>
     {% else %}
       <dt>Источник</dt><dd>{% if job.origin == 'api' and job.source_name %}<span class="source-tag">{% if job.source_home %}<a href="{{ job.source_home }}">{{ job.source_name }}</a>{% else %}{{ job.source_name }}{% endif %}</span>{% else %}Не подтверждён{% endif %}</dd>
     {% endif %}
@@ -19,11 +19,12 @@
     {% if job.published %}<dt>{% if demo_mode %}Дата публикации{% else %}Дата создания в источнике{% endif %}</dt><dd>{{ job.published|date:'j E Y' }}</dd>{% endif %}
     {% if job.source_updated_at %}<dt>Обновлено в источнике</dt><dd>{{ job.source_updated_at|date:'j E Y, H:i' }}</dd>{% endif %}
     {% if job.source_status_checked_at %}<dt>Активность проверена</dt><dd>{{ job.source_status_checked_at|date:'j E Y, H:i' }}</dd>{% endif %}
+    {% if not demo_mode %}<dt>Данные получены</dt><dd>{{ job.last_fetched_at|date:"d.m.Y H:i" }} (МСК)</dd>{% endif %}
   </dl>
   {% if job.origin == 'demo' %}
     <p class="small muted">Эта вакансия создана для демонстрации. Исходной публикации и возможности отклика нет.</p>
-  {% elif source_url %}
-    <a class="text-link" href="{{ source_url }}">Исходная публикация</a>
+  {% elif job.source_url %}
+    <a class="text-link" href="{{ job.source_url }}">Исходная публикация</a>
   {% endif %}
   {% if job.skills %}<a class="secondary-button" href="{% url 'vacancies' %}?skill={{ job.skills.0|urlencode }}{% if demo_suffix %}&amp;demo=1{% endif %}">Похожие по навыкам</a>{% endif %}
 </div></aside></div>

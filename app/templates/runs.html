@@ -1,6 +1,6 @@
 {% extends "admin/base_site.html" %}
 {% block content %}
-<div class="admin-panel admin-copy"><p>Две площадки с локальными ответами. Ход загрузки и ошибки доступны в журнале.</p></div>
+<div class="admin-panel admin-copy"><p>{% if demo_mode %}Две площадки с локальными ответами.{% else %}Загрузка из публичных API «Работы России» и Jobicy.{% endif %} Ход загрузки и ошибки доступны в журнале.</p></div>
 <form method="post" action="{% url 'reserve' %}" class="admin-panel admin-form practice-import">
   {% csrf_token %}
   {% for field in form %}

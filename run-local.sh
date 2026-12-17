@@ -3,7 +3,7 @@ set -eu
 umask 077
 root=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 mode=${1:-demo}
-case "$mode" in demo|test) ;; *) echo 'Использование: sh run-local.sh [demo|test]' >&2; exit 2 ;; esac
+case "$mode" in demo|real|test) ;; *) echo 'Использование: sh run-local.sh [demo|real|test]' >&2; exit 2 ;; esac
 if command -v brew >/dev/null 2>&1 && ! pg_ctl --version 2>/dev/null | grep -q ' 17\.'; then
     PATH="$(brew --prefix postgresql@17)/bin:$PATH"
     export PATH
@@ -29,6 +29,12 @@ SREZ_PASSWORD_WAS_SET=no
 if [ -n "${SREZ_DEMO_PASSWORD:-}" ]; then SREZ_PASSWORD_WAS_SET=yes; fi
 export SREZ_DEMO_PASSWORD=${SREZ_DEMO_PASSWORD:-$("$python" -B -c 'import secrets; print(secrets.token_urlsafe(24))')}
 export DJANGO_SETTINGS_MODULE=settings
+SREZ_DATASET_MODE=demo
+if [ "$mode" = real ]; then SREZ_DATASET_MODE=real; fi
+export SREZ_DATASET_MODE
+if [ -z "${SSL_CERT_FILE:-}" ] && [ "$(uname -s)" = Darwin ] && [ -r /etc/ssl/cert.pem ]; then
+    export SSL_CERT_FILE=/etc/ssl/cert.pem
+fi
 run=$(mktemp -d /tmp/srez-course-XXXXXX)
 mkdir -m 700 "$run/socket"
 export PGHOST="$run/socket" PGPORT=55439 PGUSER=psud_lab PGDATABASE=srez_course
@@ -46,6 +52,9 @@ start_db() {
     started=yes
 }
 load() { psql -X -v ON_ERROR_STOP=1 -f "$1"; }
+migrate() {
+    psql -X -v ON_ERROR_STOP=1 -v dataset_mode="$SREZ_DATASET_MODE" -f "$root/sql/10_live_salary.sql"
+}
 initialize() {
     initdb -D "$data" -U psud_lab -A trust --encoding=UTF8 --locale=C >"$run/init.log"
     start_db
@@ -54,13 +63,21 @@ initialize() {
         psql --version
         load "$root/sql/01_create_tables.sql"
         if [ "$mode" = test ]; then load "$root/tests/verify_schema.sql"; fi
-        load "$root/sql/02_insert_data.sql"
-        if [ "$mode" = test ]; then load "$root/sql/03_queries.sql"; fi
+        if [ "$mode" = real ]; then
+            load "$root/sql/02_real_sources.sql"
+        else
+            load "$root/sql/02_insert_data.sql"
+        fi
         for sql in 04_functions 05_procedures 06_triggers 07_roles 08_demo_gui 09_course; do
             load "$root/sql/$sql.sql" || exit 1
         done
         if [ "$mode" = test ]; then
             for sql in verify_logic verify_access verify_course; do load "$root/tests/$sql.sql" || exit 1; done
+        fi
+        migrate
+        if [ "$mode" = test ]; then
+            load "$root/sql/03_queries.sql"
+            load "$root/tests/verify_salary.sql"
         fi
     } >"$run/sql.log" 2>&1
 }
@@ -69,7 +86,9 @@ if [ "$mode" = test ]; then
     data="$run/data"
     initialize
 else
-    state=${SREZ_STATE_DIR:-"$root/.local"}
+    default_state="$root/.local"
+    if [ "$mode" = real ]; then default_state="$root/.local/real"; fi
+    state=${SREZ_STATE_DIR:-"$default_state"}
     mkdir -p "$state"
     if [ ! -d "$state/data" ]; then
         # Не публикуем частично заполненный кластер. os.rename откажет при конкурентном запуске.
@@ -81,10 +100,21 @@ else
     fi
     data="$state/data"
     start_db
+    if [ "$(psql -XAt -c "SELECT to_regclass('srez.dataset') IS NULL")" = t ]; then
+        if [ "$mode" = real ]; then
+            echo "Реальный режим требует новый SREZ_STATE_DIR без демонстрационной базы." >&2
+            exit 1
+        fi
+        migrate >>"$run/sql.log" 2>&1
+    fi
+    if [ "$(psql -XAt -c 'SELECT mode FROM srez.dataset')" != "$SREZ_DATASET_MODE" ]; then
+        echo "Режим базы не соответствует запуску. Укажи отдельный SREZ_STATE_DIR." >&2
+        exit 1
+    fi
 fi
 export PGUSER=srez_web
 cd "$root/app"
-if [ "$mode" = demo ]; then
+if [ "$mode" != test ]; then
     if [ "${SREZ_PASSWORD_WAS_SET:-no}" = no ]; then
         printf 'Пароль оператора на текущий запуск: %s\n' "$SREZ_DEMO_PASSWORD"
     fi
@@ -96,5 +126,6 @@ else
     "$python" -B -m django runserver "127.0.0.1:$port" --insecure --noreload >"$run/web.log" 2>&1 &
     server=$!
     export SREZ_TEST_URL="http://127.0.0.1:$port/" SREZ_SQL_LOG="$run/sql.log"
+    "$python" -B "$root/tests/test_live_unit.py"
     "$python" -B "$root/tests/test_system.py"
 fi

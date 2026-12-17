@@ -11,27 +11,17 @@
   <h1>Срез рынка</h1>
   <span class="period-chip">{% if demo_mode %}Тестовая выборка{% elif jobicy_archive %}Архив Jobicy · все статусы{% elif russian_market %}Активные · российские источники{% elif selected_source %}Активные · {{ selected_source_name }}{% else %}Активные · все источники{% endif %}</span>
 </header>
-{% if not demo_mode %}
-<nav class="skill-tags analytics-sources" aria-label="Источники аналитики">
-  <a href="{% url 'analytics' %}{% querystring source=None market=None scope=None timeline_page=None %}"{% if not selected_source and not russian_market %} aria-current="true"{% endif %}>Все источники</a>
-  <a href="{% querystring market='ru' source=None scope=None timeline_page=None %}"{% if russian_market %} aria-current="true"{% endif %}>Российские источники</a>
-  {% for code, name in sources %}<a class="source-tag" data-source="{{ code }}" href="{% querystring source=code market=None scope=None timeline_page=None %}"{% if code == selected_source and not jobicy_archive %} aria-current="true"{% endif %}>{{ name }}</a>{% endfor %}
-  {% if jobicy_available %}<a class="source-tag" data-source="jobicy" href="{% querystring source='jobicy' scope='archive' market=None timeline_page=None %}"{% if jobicy_archive %} aria-current="true"{% endif %}>Архив Jobicy</a>{% endif %}
-</nav>
-{% endif %}
-<nav class="skill-tags analytics-sources" aria-label="Сегмент учебной выборки">
+<nav class="skill-tags analytics-sources" aria-label="Сегмент выборки">
   <a href="{% url 'analytics' %}"{% if not segment %} aria-current="true"{% endif %}>Все сегменты</a>
   <a href="{% url 'analytics' %}?segment=ru"{% if segment == "ru" %} aria-current="true"{% endif %}>Россия</a>
   <a href="{% url 'analytics' %}?segment=intl"{% if segment == "intl" %} aria-current="true"{% endif %}>Международный</a>
 </nav>
 {% if demo_mode %}<p class="scope-note">Учебные вакансии показывают работу интерфейса. По ним нельзя судить о рынке труда.</p>
-{% elif jobicy_archive %}<p class="scope-note">Архив международных удалённых вакансий <a href="{{ jobicy_url }}">Jobicy</a> включает активные, закрытые и неподтверждённые публикации.</p>
-{% elif selected_source == 'jobicy' %}<p class="scope-note">Международные удалённые вакансии с подтверждённой активностью в Jobicy.</p>
-{% elif russian_details %}<p class="scope-note">{% if first_publication %}Даты публикации или создания в выборке: {{ first_publication|date:"d.m.Y" }}{% if first_publication != last_publication %} — {{ last_publication|date:"d.m.Y" }}{% endif %}. {% elif stats.total %}Даты публикации или создания отсутствуют. {% endif %}Показатели описывают собранные публикации.</p>{% endif %}
+{% else %}<p class="scope-note">Показатели описывают загруженную выборку активных публикаций.</p>{% endif %}
 
 <dl class="analytics-kpis" aria-label="Показатели выборки">
   <div class="kpi-total"><dt>Публикации в выборке</dt><dd data-counter="total"><span class="counter-value">{{ stats.total }}</span></dd></div>
-  <div><dt>{% if russian_details %}С зарплатой в RUB{% else %}С указанной зарплатой{% endif %}</dt><dd data-counter="salary-coverage"><span class="counter-value">{% if stats.total %}{% if russian_details %}{{ rub_salary.coverage|floatformat:"-1" }}{% else %}{{ stats.salary_coverage|floatformat:"-1" }}{% endif %}%{% else %}—{% endif %}</span></dd></div>
+  <div><dt>С месячной суммой в рублях</dt><dd data-counter="salary-coverage"><span class="counter-value">{% if stats.total %}{{ stats.salary_coverage|floatformat:"-1" }}%{% else %}—{% endif %}</span></dd></div>
   <div><dt>Уникальные навыки</dt><dd data-counter="skills"><span class="counter-value">{{ stats.skill_count|default:"—" }}</span></dd></div>
 </dl>
 
@@ -46,8 +36,6 @@
 <div class="analytics-grid">
   <div class="analytics-column">
     {% include 'jobs/includes/analytics_timeline.html' %}
-
-    {% if russian_details %}{% include 'jobs/includes/analytics_rub.html' %}{% endif %}
 
     {% include 'jobs/includes/analytics_salary.html' %}
 
@@ -87,8 +75,6 @@
       {% endif %}
       <p class="chart-footnote">{% if demo_mode %}Все записи взяты из учебного набора.{% elif stats.total %}Каждая публикация считается один раз в своём источнике.{% else %}В выбранной области нет вакансий.{% endif %}</p>
     </section>
-
-    {% if russian_details %}{% include 'jobs/includes/analytics_geography.html' %}{% endif %}
 
     <section class="chart-panel skills-panel" aria-labelledby="skills-title">
       <header class="chart-heading"><h2 id="skills-title">Востребованные навыки</h2></header>

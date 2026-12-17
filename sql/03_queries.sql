@@ -29,13 +29,11 @@ ORDER BY s.code, v.external_id;
 \echo Q04
 -- Средние минимум и максимум по подтверждённым объявлениям с полным месячным диапазоном в рублях.
 SELECT count(*) AS offers,
-       round(avg(v.salary_min), 2) AS mean_min_rub,
-       round(avg(v.salary_max), 2) AS mean_max_rub
+       round(avg(v.salary_min_rub_month), 2) AS mean_min_rub,
+       round(avg(v.salary_max_rub_month), 2) AS mean_max_rub
 FROM srez.vacancy v
-JOIN srez.source s ON s.id = v.source_id
-WHERE s.market_segment = 'ru' AND v.source_status = 'active'
-  AND v.salary_currency = 'RUB' AND v.salary_period = 'month'
-  AND v.salary_min IS NOT NULL AND v.salary_max IS NOT NULL;
+WHERE v.source_status = 'active'
+  AND v.salary_min_rub_month IS NOT NULL AND v.salary_max_rub_month IS NOT NULL;
 
 \echo Q05
 -- Состав сохранённой выборки по площадкам и статусам для сводки.

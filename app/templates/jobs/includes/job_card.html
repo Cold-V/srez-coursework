@@ -5,7 +5,7 @@
     {% if job.origin == 'demo' %}<span class="demo-tag">Тестовая</span>{% endif %}
   </div>
   <div class="job-identity">
-    <h3><a class="job-title-link" href="{% if job.origin == 'api' %}{% url 'api_detail' job.id %}{% else %}{% url 'detail' job.id %}{% endif %}" title="{{ job.title }}"><span>{{ job.title }}</span></a></h3>
+    <h3><a class="job-title-link" href="{% url 'detail' job.id %}" title="{{ job.title }}"><span>{{ job.title }}</span></a></h3>
     <p class="company-name">{{ job.company|default:"Работодатель не указан" }}</p>
   </div>
   <p class="job-salary">{% include 'jobs/includes/salary.html' %}</p>

@@ -15,7 +15,7 @@
 </section>
 {% include 'jobs/includes/stats.html' %}
 <section class="vacancy-section"><div class="section-heading"><div><p class="section-kicker">Начните знакомство</p><h2>Вакансии в деталях</h2></div><a class="text-link" href="{% url 'vacancies' %}{{ demo_suffix }}">Смотреть все <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></a></div><div class="job-grid">{% for job in jobs %}{% include 'jobs/includes/job_card.html' %}{% endfor %}</div></section>
-<aside class="demo-notice"><span class="notice-icon" aria-hidden="true">i</span><div>{% if demo_mode %}<h2>Пока знакомимся с интерфейсом</h2><p>Вакансии с пометкой «Тестовая» и указанные в них компании вымышлены. Показатели рассчитаны по демонстрационной выборке.</p>{% else %}<h2>Вакансии из открытых источников</h2><p>Показатели рассчитаны по активной выборке из всех источников.</p>{% endif %}</div><span class="prototype-badge">Прототип 0.1</span></aside>
+<aside class="demo-notice"><span class="notice-icon" aria-hidden="true">i</span><div>{% if demo_mode %}<h2>Пока знакомимся с интерфейсом</h2><p>Вакансии с пометкой «Тестовая» и указанные в них компании вымышлены. Показатели рассчитаны по демонстрационной выборке.</p>{% else %}<h2>Вакансии из открытых источников</h2><p>Показатели рассчитаны по активной выборке из всех источников.</p>{% endif %}</div><span class="prototype-badge">Учебная версия 1.1</span></aside>
 <script>
   (() => {
     const field = document.getElementById('home-search');
