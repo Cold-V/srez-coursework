@@ -16,9 +16,9 @@ python=${SREZ_PYTHON:-}
 if [ -z "$python" ]; then
     python="$root/.venv/bin/python"
     [ -x "$python" ] || python3 -m venv "$root/.venv"
-    "$python" -m pip install -r "$root/app/requirements.txt"
+    "$python" -m pip --disable-pip-version-check install -r "$root/app/requirements.txt"
     if [ "$mode" = test ]; then
-        "$python" -m pip install -r "$root/tests/requirements.txt"
+        "$python" -m pip --disable-pip-version-check install -r "$root/tests/requirements.txt"
         "$python" -m playwright install chromium
     fi
 fi
@@ -32,10 +32,17 @@ export DJANGO_SETTINGS_MODULE=settings
 SREZ_DATASET_MODE=demo
 if [ "$mode" = real ]; then SREZ_DATASET_MODE=real; fi
 export SREZ_DATASET_MODE
-if [ -z "${SSL_CERT_FILE:-}" ] && [ "$(uname -s)" = Darwin ] && [ -r /etc/ssl/cert.pem ]; then
-    export SSL_CERT_FILE=/etc/ssl/cert.pem
-fi
 run=$(mktemp -d /tmp/srez-course-XXXXXX)
+if [ "$mode" = real ] && [ -z "${SSL_CERT_FILE:-}" ] && [ "$(uname -s)" = Darwin ] && [ -r /etc/ssl/cert.pem ]; then
+    export SSL_CERT_FILE=/etc/ssl/cert.pem
+    if command -v brew >/dev/null 2>&1; then
+        brew_ca="$(brew --prefix)/etc/ca-certificates/cert.pem"
+        if [ -r "$brew_ca" ]; then
+            cat /etc/ssl/cert.pem "$brew_ca" >"$run/trusted-ca.pem"
+            export SSL_CERT_FILE="$run/trusted-ca.pem"
+        fi
+    fi
+fi
 mkdir -m 700 "$run/socket"
 export PGHOST="$run/socket" PGPORT=55439 PGUSER=psud_lab PGDATABASE=srez_course
 server=''
