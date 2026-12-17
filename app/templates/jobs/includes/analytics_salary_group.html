@@ -1,0 +1,19 @@
+<section class="salary-group" data-currency="{{ group.currency }}" data-period="{{ group.period }}">
+  <h3>{{ group.currency }} · {% if group.period == 'month' %}за месяц, исходная{% elif group.period == 'year' %}за год, исходная{% else %}за месяц, расчётная{% endif %}</h3>
+  {% if group.count %}<p class="salary-value"><span data-counter="salary-{{ group.currency }}-{{ group.period }}"><span class="counter-value">{{ group.median|floatformat:"-2g" }}</span></span> <small>{{ group.currency }}</small></p>{% endif %}
+  <p class="salary-sample">Учтено {{ group.count }} из {{ stats.total }}. Исключено {{ group.excluded }}.</p>
+  {% if group.rows %}
+  <details class="chart-details"><summary>Медианы по направлениям</summary>
+    <div class="chart-details-body">
+      <ul class="chart-list horizontal-chart">
+        {% for item in group.rows %}
+        <li>
+          <div class="bar-label"><span>{{ item.label }}</span><strong>{{ item.value|floatformat:"-2g" }} {{ group.currency }} <small>({{ item.count }} вак.)</small></strong></div>
+          <div class="bar-track" aria-hidden="true"><span style="--bar-width: {{ item.percent }}%"></span></div>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+  </details>
+  {% endif %}
+</section>

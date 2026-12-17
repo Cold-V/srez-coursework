@@ -1,0 +1,30 @@
+<section class="chart-panel rub-panel" aria-labelledby="rub-title">
+  <header class="chart-heading"><h2 id="rub-title">Зарплатные предложения в RUB</h2></header>
+  <p class="salary-context">Исходные суммы и периоды из сохранённых публикаций.</p>
+  <dl class="rub-counts">
+    <div><dt>С суммой в RUB</dt><dd>{{ rub_salary.rub }} из {{ stats.total }}{% if stats.total %} · {{ rub_salary.coverage|floatformat:"-1" }}%{% endif %}</dd></div>
+    <div><dt>Без указанной суммы</dt><dd>{{ rub_salary.missing }}</dd></div>
+    <div><dt>Две границы</dt><dd>{{ rub_salary.both }}</dd></div>
+    <div><dt>Одна граница</dt><dd>{{ rub_salary.one }}</dd></div>
+    <div><dt>Период известен</dt><dd>{{ rub_salary.known }}</dd></div>
+    <div><dt>Период неизвестен</dt><dd>{{ rub_salary.unknown }}</dd></div>
+  </dl>
+  <p class="chart-footnote">Учтено {{ rub_salary.rub }} из {{ stats.total }}. Исключено {{ rub_salary.excluded }} (без суммы — {{ rub_salary.missing }}, другая или неизвестная валюта — {{ rub_salary.other_currency }}).</p>
+  {% if stats.total %}
+  {% include 'jobs/includes/analytics_rub_table.html' with heading='Полнота зарплат в RUB по ролям' dimension='Роль' rows=role_stats.rows %}
+  {% if geography.groups.region.rows %}
+  {% include 'jobs/includes/analytics_rub_table.html' with heading='Зарплаты в RUB по регионам' dimension='Регион публикации' rows=geography.groups.region.rows by_region=True %}
+  {% else %}
+  <p class="chart-footnote">Разрез по регионам недоступен. Регион неизвестен у всех {{ stats.total }} публикаций, в том числе у {{ geography.groups.region.excluded_rub }} с суммой в RUB.</p>
+  {% endif %}
+  {% else %}
+  <p class="chart-empty">В выбранной области нет вакансий.</p>
+  {% endif %}
+  <details class="chart-details chart-method">
+    <summary>Как рассчитано</summary>
+    <div class="chart-details-body">
+      <p>Для покрытия нужна хотя бы одна граница в RUB. Доля в строке таблицы считается от всех публикаций этой группы. Период учитывается среди публикаций с суммой в RUB. Суммы показаны как в источнике, с отдельной пометкой периода для каждой записи.</p>
+      <p>Суммы с неизвестным периодом исключены из медиан. Налогообложение неизвестно. В малых группах, где одна или две публикации либо одна или две суммы, данные описывают отдельные предложения.</p>
+    </div>
+  </details>
+</section>

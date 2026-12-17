@@ -1,0 +1,145 @@
+{% extends 'jobs/base.html' %}
+{% load static l10n analytics_ui %}
+{% block title %}Аналитика — Срез{% endblock %}
+{% block page_scripts %}
+<link rel="stylesheet" href="{% static 'jobs/analytics.css' %}?v=20261116-dynamics">
+<script src="{% static 'jobs/speed-counter.js' %}?v=20261111-bento" defer></script>
+<script src="{% static 'jobs/analytics-details.js' %}" defer></script>
+{% endblock %}
+{% block content %}
+<header class="page-heading analytics-heading">
+  <h1>Срез рынка</h1>
+  <span class="period-chip">{% if demo_mode %}Тестовая выборка{% elif jobicy_archive %}Архив Jobicy · все статусы{% elif russian_market %}Активные · российские источники{% elif selected_source %}Активные · {{ selected_source_name }}{% else %}Активные · все источники{% endif %}</span>
+</header>
+{% if not demo_mode %}
+<nav class="skill-tags analytics-sources" aria-label="Источники аналитики">
+  <a href="{% url 'analytics' %}{% querystring source=None market=None scope=None timeline_page=None %}"{% if not selected_source and not russian_market %} aria-current="true"{% endif %}>Все источники</a>
+  <a href="{% querystring market='ru' source=None scope=None timeline_page=None %}"{% if russian_market %} aria-current="true"{% endif %}>Российские источники</a>
+  {% for code, name in sources %}<a class="source-tag" data-source="{{ code }}" href="{% querystring source=code market=None scope=None timeline_page=None %}"{% if code == selected_source and not jobicy_archive %} aria-current="true"{% endif %}>{{ name }}</a>{% endfor %}
+  {% if jobicy_available %}<a class="source-tag" data-source="jobicy" href="{% querystring source='jobicy' scope='archive' market=None timeline_page=None %}"{% if jobicy_archive %} aria-current="true"{% endif %}>Архив Jobicy</a>{% endif %}
+</nav>
+{% endif %}
+<nav class="skill-tags analytics-sources" aria-label="Сегмент учебной выборки">
+  <a href="{% url 'analytics' %}"{% if not segment %} aria-current="true"{% endif %}>Все сегменты</a>
+  <a href="{% url 'analytics' %}?segment=ru"{% if segment == "ru" %} aria-current="true"{% endif %}>Россия</a>
+  <a href="{% url 'analytics' %}?segment=intl"{% if segment == "intl" %} aria-current="true"{% endif %}>Международный</a>
+</nav>
+{% if demo_mode %}<p class="scope-note">Учебные вакансии показывают работу интерфейса. По ним нельзя судить о рынке труда.</p>
+{% elif jobicy_archive %}<p class="scope-note">Архив международных удалённых вакансий <a href="{{ jobicy_url }}">Jobicy</a> включает активные, закрытые и неподтверждённые публикации.</p>
+{% elif selected_source == 'jobicy' %}<p class="scope-note">Международные удалённые вакансии с подтверждённой активностью в Jobicy.</p>
+{% elif russian_details %}<p class="scope-note">{% if first_publication %}Даты публикации или создания в выборке: {{ first_publication|date:"d.m.Y" }}{% if first_publication != last_publication %} — {{ last_publication|date:"d.m.Y" }}{% endif %}. {% elif stats.total %}Даты публикации или создания отсутствуют. {% endif %}Показатели описывают собранные публикации.</p>{% endif %}
+
+<dl class="analytics-kpis" aria-label="Показатели выборки">
+  <div class="kpi-total"><dt>Публикации в выборке</dt><dd data-counter="total"><span class="counter-value">{{ stats.total }}</span></dd></div>
+  <div><dt>{% if russian_details %}С зарплатой в RUB{% else %}С указанной зарплатой{% endif %}</dt><dd data-counter="salary-coverage"><span class="counter-value">{% if stats.total %}{% if russian_details %}{{ rub_salary.coverage|floatformat:"-1" }}{% else %}{{ stats.salary_coverage|floatformat:"-1" }}{% endif %}%{% else %}—{% endif %}</span></dd></div>
+  <div><dt>Уникальные навыки</dt><dd data-counter="skills"><span class="counter-value">{{ stats.skill_count|default:"—" }}</span></dd></div>
+</dl>
+
+<section class="chart-panel" aria-labelledby="market-counts-title">
+  <header class="chart-heading"><h2 id="market-counts-title">Сводка PostgreSQL по площадкам</h2></header>
+  <div class="timeline-table-scroll" tabindex="0" role="region" aria-label="Публикации по площадкам">
+    <table><thead><tr><th>Источник</th><th>Сохранено</th><th>Активно</th></tr></thead>
+    <tbody>{% for row in market_counts %}<tr><th scope="row">{{ row.source_name }}</th><td data-field="stored">{{ row.stored }}</td><td data-field="active">{{ row.active }}</td></tr>{% endfor %}</tbody></table>
+  </div>
+</section>
+
+<div class="analytics-grid">
+  <div class="analytics-column">
+    {% include 'jobs/includes/analytics_timeline.html' %}
+
+    {% if russian_details %}{% include 'jobs/includes/analytics_rub.html' %}{% endif %}
+
+    {% include 'jobs/includes/analytics_salary.html' %}
+
+    {% include 'jobs/includes/analytics_roles.html' %}
+  </div>
+  <div class="analytics-column">
+    <section class="chart-panel sources-panel" aria-labelledby="sources-title">
+      <header class="chart-heading"><h2 id="sources-title">Источники вакансий</h2></header>
+      {% distribution source_rows stats.total as provenance %}
+      <div class="source-chart">
+        {% if stats.total %}
+        <div class="source-ring" aria-hidden="true">
+          <svg viewBox="0 0 120 120" focusable="false">
+            <circle class="ring-track" cx="60" cy="60" r="49"/>
+            {% for item in provenance.rows %}{% if item.count %}
+            <circle class="ring-segment" data-source="{{ item.source|default:'' }}" cx="60" cy="60" r="49" pathLength="100"
+                    stroke-dasharray="{{ item.length|unlocalize }} 100" stroke-dashoffset="-{{ item.offset|unlocalize }}"/>
+            {% endif %}{% endfor %}
+          </svg>
+          <div class="ring-label"><strong>{{ stats.total }}</strong><span>В выборке</span></div>
+        </div>
+        {% endif %}
+        {% if provenance.rows %}
+        <ul class="chart-list source-legend">
+          {% for item in provenance.rows %}<li data-source="{{ item.source|default:'' }}"><i aria-hidden="true"></i><span>{{ item.label }}</span><strong>{{ item.count }}</strong></li>{% endfor %}
+        </ul>
+        {% endif %}
+      </div>
+      {% if provenance.other %}
+      <details class="chart-details"><summary>Что входит в «Другие» ({{ provenance.other|length }})</summary>
+        <div class="chart-details-body">
+          <ul class="chart-list source-legend">
+            {% for item in provenance.other %}<li data-source="{{ item.source }}"><i aria-hidden="true"></i><span>{{ item.label }}</span><strong>{{ item.count }}</strong></li>{% endfor %}
+          </ul>
+        </div>
+      </details>
+      {% endif %}
+      <p class="chart-footnote">{% if demo_mode %}Все записи взяты из учебного набора.{% elif stats.total %}Каждая публикация считается один раз в своём источнике.{% else %}В выбранной области нет вакансий.{% endif %}</p>
+    </section>
+
+    {% if russian_details %}{% include 'jobs/includes/analytics_geography.html' %}{% endif %}
+
+    <section class="chart-panel skills-panel" aria-labelledby="skills-title">
+      <header class="chart-heading"><h2 id="skills-title">Востребованные навыки</h2></header>
+      {% if stats.total %}
+      <p class="chart-footnote skills-coverage">
+        Покрытие: <strong>{{ skill_coverage.known }} из {{ stats.total }} · {{ skill_coverage.percent|floatformat:"-1" }}%</strong><br>
+        С навыками: {{ skill_coverage.listed }} · Пустой список: {{ skill_coverage.empty }} · Нет сведений: {{ skill_coverage.missing }}.
+      </p>
+      {% endif %}
+      {% if skills %}
+      {% include 'jobs/includes/analytics_bars.html' with rows=skills|slice:":6" show_percent=True %}
+      {% if skills|length > 6 %}
+      <details class="chart-details"><summary>Другие навыки ({{ skills|length|add:"-6" }})</summary>
+        <div class="chart-details-body">{% include 'jobs/includes/analytics_bars.html' with rows=skills|slice:"6:" show_percent=True %}</div>
+      </details>
+      {% endif %}
+      {% else %}<p class="chart-empty">Недостаточно данных.</p>{% endif %}
+      <p class="chart-footnote">Рейтинг описывает собранную выборку. При низком покрытии по нему нельзя судить обо всём рынке труда.</p>
+      <details class="chart-details chart-method"><summary>Как рассчитано</summary>
+        <div class="chart-details-body"><p>В покрытие входят переданные списки, включая пустые. Доля навыка считается среди публикаций с такими списками. Повтор навыка в одной публикации считается один раз. Если сведений нет, требования к навыкам неизвестны.</p></div>
+      </details>
+    </section>
+
+    <section class="chart-panel coverage-panel" aria-labelledby="coverage-title">
+      <header class="chart-heading"><h2 id="coverage-title">Полнота данных</h2></header>
+      {% if stats.total %}
+      <ul class="chart-list coverage-list">
+        {% for label, count in coverage %}
+        <li>
+          <div class="bar-label"><span>{{ label }}</span><strong>{{ count }} из {{ stats.total }}</strong></div>
+          <div class="bar-track" aria-hidden="true"><span style="--bar-width: {% widthratio count stats.total 100 %}%"></span></div>
+        </li>
+        {% endfor %}
+      </ul>
+      <details class="chart-details chart-method"><summary>Как рассчитано</summary>
+        <div class="chart-details-body"><p>Доля с зарплатой учитывает любую указанную границу{% if russian_details %} в RUB{% endif %}, включая суммы без известного периода.</p></div>
+      </details>
+      <details class="chart-details"><summary>{% if russian_details %}Условия работы{% else %}География и условия работы{% endif %}</summary>
+        <div class="chart-details-body">
+          {% for field, group in semantic_groups.items %}
+          {% if not russian_details or field != 'city' and field != 'region' %}
+          <h3 id="semantic-{{ field }}">{{ group.label }}</h3>
+          <div role="group" aria-labelledby="semantic-{{ field }}">
+            {% include 'jobs/includes/analytics_bars.html' with rows=group.rows show_percent=True %}
+          </div>
+          {% endif %}
+          {% endfor %}
+        </div>
+      </details>
+      {% else %}<p class="chart-footnote">В выбранной области нет вакансий.</p>{% endif %}
+    </section>
+  </div>
+</div>
+{% endblock %}

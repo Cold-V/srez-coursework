@@ -1,0 +1,26 @@
+<section class="chart-panel salary-panel" aria-labelledby="salary-title">
+  <header class="chart-heading"><h2 id="salary-title">Медианы зарплат</h2></header>
+  <p class="salary-context">Раздельно по валюте и периоду. Налогообложение неизвестно.</p>
+  {% if comparable_salary_groups %}
+  <div class="salary-groups">
+    {% for group in comparable_salary_groups %}
+      {% include 'jobs/includes/analytics_salary_group.html' %}
+    {% endfor %}
+  </div>
+  {% else %}<p class="chart-empty">Для этой выборки нет сопоставимых месячных или годовых сумм {% if russian_details %}в RUB{% else %}в рублях и долларах{% endif %}.{% if russian_details and stats.total %} Учтено 0 из {{ stats.total }}. Исключено {{ stats.total }}.{% endif %}</p>{% endif %}
+  {% if comparable_salary_groups|length < salary_groups|length %}
+  <details class="chart-details salary-empty-groups">
+    <summary>Группы без сопоставимых сумм</summary>
+    <div class="chart-details-body">
+      <div class="salary-groups">
+        {% for group in salary_groups %}{% if not group.count %}
+          {% include 'jobs/includes/analytics_salary_group.html' %}
+        {% endif %}{% endfor %}
+      </div>
+    </div>
+  </details>
+  {% endif %}
+  <details class="chart-details chart-method"><summary>Как рассчитано</summary>
+    <div class="chart-details-body"><p>Берём середину вилки или единственную указанную границу. Расчётный месяц равен годовой сумме, делённой на 12. Годовая и расчётная группы содержат одни и те же вакансии. Исключения для каждой группы включают записи без суммы и с другой валютой или периодом. Налогообложение в сохранённых данных не указано.</p></div>
+  </details>
+</section>

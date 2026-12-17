@@ -1,0 +1,29 @@
+{% extends "admin/base.html" %}
+{% load static %}
+{% block title %}{{ title }} | Срез{% endblock %}
+{% block dark-mode-vars %}<script src="{% static 'jobs/theme.js' %}"></script>{% endblock %}
+{% block responsive %}
+  {{ block.super }}
+  <link rel="stylesheet" href="{% static 'jobs/theme.css' %}">
+  <link rel="stylesheet" href="{% static 'jobs/admin.css' %}">
+  <link rel="stylesheet" href="{% static 'jobs/practice-admin.css' %}">
+{% endblock %}
+{% block extrahead %}{{ block.super }}<script src="{% static 'jobs/admin.js' %}" defer></script>{% endblock %}
+{% block branding %}
+<div id="site-name"><a href="{% if operator %}{% url 'runs' %}{% else %}{% url 'home' %}{% endif %}">
+  <span class="brand-symbol" aria-hidden="true"><i></i><i></i><i></i></span>{{ site_header }}
+</a></div>
+{% endblock %}
+{% block usertools %}
+<div id="user-tools">
+  {% if operator %}<span>Оператор импорта</span> <a href="{% url 'vacancies' %}">Открыть сайт</a>
+  <form id="logout-form" method="post" action="{% url 'logout' %}">{% csrf_token %}<button type="submit">Выйти</button></form>{% endif %}
+  {% include "admin/color_theme_toggle.html" %}
+</div>
+{% endblock %}
+{% block breadcrumbs %}
+<div class="breadcrumbs"><a href="{% url 'home' %}">Срез</a> › {% if operator and run %}<a href="{% url 'runs' %}">Импорт</a> › {% endif %}{{ title }}</div>
+{% endblock %}
+{% block messages %}
+{% if notice %}<ul class="messagelist"><li role="{% if notice.error %}alert{% else %}status{% endif %}" class="{% if notice.error %}error{% else %}success{% endif %}">{{ notice.text }}</li></ul>{% endif %}
+{% endblock %}

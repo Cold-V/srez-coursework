@@ -1,0 +1,22 @@
+{% load vacancy_ui %}
+<article class="job-card" data-source="{{ job|source_style }}" data-origin="{{ job.origin }}">
+  <div class="job-source">
+    <span class="source-tag" data-source="{{ job|source_style }}">{% if job.origin == 'demo' %}Учебный набор{% elif job.origin == 'api' and job.source_name %}{{ job.source_name }}{% else %}Источник неизвестен{% endif %}</span>
+    {% if job.origin == 'demo' %}<span class="demo-tag">Тестовая</span>{% endif %}
+  </div>
+  <div class="job-identity">
+    <h3><a class="job-title-link" href="{% if job.origin == 'api' %}{% url 'api_detail' job.id %}{% else %}{% url 'detail' job.id %}{% endif %}" title="{{ job.title }}"><span>{{ job.title }}</span></a></h3>
+    <p class="company-name">{{ job.company|default:"Работодатель не указан" }}</p>
+  </div>
+  <p class="job-salary">{% include 'jobs/includes/salary.html' %}</p>
+  <div class="job-footer">
+    <div class="job-meta">
+      {% if job.city or job.region %}<span><svg class="icon" aria-hidden="true"><use href="#icon-pin"/></svg>{% firstof job.city job.region %}</span>{% endif %}
+      {% if job.remote_eligibility %}<span>Допуск: {{ job.remote_eligibility }}</span>{% endif %}
+      {% if job.experience %}<span>{{ job.experience|experience_label }}</span>{% endif %}
+      {% include 'jobs/includes/job_conditions.html' %}
+    </div>
+    {% if job.source_code == 'superjob' and job.source_url %}<a class="text-link job-original-link" href="{{ job.source_url }}">Исходная публикация</a>{% endif %}
+    {% if job.skills %}<div class="skill-tags">{% for skill in job.skills|slice:':3' %}<a href="{% url 'vacancies' %}?skill={{ skill|urlencode }}{% if demo_suffix %}&amp;demo=1{% endif %}">{{ skill }}</a>{% endfor %}{% if job.skills|length > 3 %}<span class="more-skills">+{{ job.skills|length|add:'-3' }}<span class="sr-only"> навыков на странице вакансии</span></span>{% endif %}</div>{% endif %}
+  </div>
+</article>

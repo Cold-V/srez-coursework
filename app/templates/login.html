@@ -1,0 +1,10 @@
+{% extends "admin/base_site.html" %}
+{% block content %}
+<form method="post" class="admin-panel admin-form">
+  {% csrf_token %}
+  {% if error %}<p role="alert" class="errornote">{{ error }}</p>{% endif %}
+  <p><label for="username">Имя пользователя</label><input id="username" name="username" autocomplete="username" required></p>
+  <p><label for="password">Пароль</label><input id="password" name="password" type="password" autocomplete="current-password" required></p>
+  <input type="submit" value="Войти">
+</form>
+{% endblock %}

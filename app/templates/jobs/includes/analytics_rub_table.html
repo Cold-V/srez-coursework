@@ -1,0 +1,43 @@
+{% load vacancy_ui %}
+<details class="chart-details timeline-table rub-table">
+  <summary>{{ heading }}</summary>
+  <div class="chart-details-body">
+    {% if by_region %}
+    <p class="chart-footnote">Учтено {{ geography.groups.region.known }} из {{ stats.total }} публикаций. Исключено {{ geography.groups.region.unknown }} без региона, в том числе {{ geography.groups.region.excluded_rub }} с суммой в RUB.</p>
+    {% else %}
+    <p class="chart-footnote">Учтено {{ stats.total }} публикаций. У {{ role_stats.unknown }} роль не определена, они показаны отдельной строкой.</p>
+    {% endif %}
+    <div class="timeline-table-scroll" tabindex="0" role="region" aria-label="{{ heading }}">
+      <table>
+        <thead><tr><th scope="col">{{ dimension }}</th><th scope="col">Всего</th><th scope="col">С RUB</th><th scope="col">Доля</th></tr></thead>
+        <tbody>
+          {% for row in rows %}
+          <tr>
+            <th scope="row">
+              {{ row.label }}
+              {% if row.count < 3 or row.rub > 0 and row.rub < 3 %}<small class="rub-small">Малая группа</small>{% endif %}
+              <details class="chart-details">
+                <summary>{% if row.rub %}Исходные суммы{% else %}Почему нет сумм{% endif %}</summary>
+                <div class="chart-details-body">
+                  <p class="chart-footnote">Исключено {{ row.excluded }} (без суммы — {{ row.missing }}, другая или неизвестная валюта — {{ row.other_currency }}).</p>
+                  {% if row.ranges %}
+                  <p class="chart-footnote">Две границы — {{ row.both }}, одна — {{ row.one }}. Период известен у {{ row.known }}, неизвестен у {{ row.unknown }}.</p>
+                  <ul class="chart-list rub-ranges">
+                    {% for job in row.ranges %}
+                    <li><a href="{% url 'api_detail' job.id %}" aria-label="{{ job.salary_display }} · {{ job.title }}">{{ job.salary_display }}</a>
+                      {% with period=job.salary_period|salary_period_label %}<small>{% if period %}за {{ period }}{% else %}период неизвестен{% endif %}</small>{% endwith %}
+                    </li>
+                    {% endfor %}
+                  </ul>
+                  {% endif %}
+                </div>
+              </details>
+            </th>
+            <td>{{ row.count }}</td><td>{{ row.rub }}</td><td>{{ row.coverage|floatformat:"-1" }}%</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</details>

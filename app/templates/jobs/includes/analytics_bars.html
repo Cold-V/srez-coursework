@@ -1,0 +1,9 @@
+{% load l10n %}
+<ul class="chart-list horizontal-chart">
+  {% for item in rows %}
+  <li>
+    <div class="bar-label"><span>{{ item.label }}</span><strong>{% if show_percent %}{{ item.percent|floatformat:"-1" }}% <small>({{ item.count }})</small>{% else %}{{ item.count }}{% endif %}</strong></div>
+    <div class="bar-track" aria-hidden="true"><span style="--bar-width: {{ item.percent|unlocalize }}%"></span></div>
+  </li>
+  {% endfor %}
+</ul>

@@ -1,0 +1,45 @@
+{% extends "admin/base_site.html" %}
+{% block content %}
+<section class="admin-panel admin-copy"><h2>Состояние процесса</h2>
+<p>{{ run.source_name }} <span class="admin-status status-{% if run.parameters.cancelled %}cancelled{% else %}{{ run.status }}{% endif %}" id="run-state">{{ status_name }}</span></p></section>
+<div class="admin-panel admin-metrics practice-metrics">
+  <div>Страниц<strong id="page-count">{{ run.pages }}</strong></div><div>Получено<strong>{{ run.received_count }}</strong></div><div>Новых<strong id="new-count">{{ run.new_count }}</strong></div><div>Изменено<strong id="updated-count">{{ run.updated_count }}</strong></div><div>Без изменений<strong id="skipped-count">{{ run.skipped_count }}</strong></div>
+</div>
+{% if run.status == 'queued' %}
+<div class="run-actions">
+  <form method="post" action="{% url 'run_action' run.id 'execute' %}">{% csrf_token %}<button class="button">Выполнить импорт</button></form>
+  <details><summary>Отменить запуск</summary><form method="post" action="{% url 'run_action' run.id 'cancel' %}">{% csrf_token %}<p>Запуск останется в журнале с причиной отмены.</p><button name="confirm" value="yes" class="button admin-recover">Подтвердить отмену</button></form></details>
+</div>
+{% elif run.status == 'running' and run.parameters.fixture == 'intl-status' %}
+<div class="run-actions">
+  <details><summary>Снять карточку с выдачи</summary><form method="post" action="{% url 'run_action' run.id 'close' %}">{% csrf_token %}<p>Учебный ответ Jobicy подтверждает закрытие «Django Developer». Карточка и история сохранятся в базе.</p><button name="confirm" value="yes" class="button admin-recover">Подтвердить закрытие</button></form></details>
+</div>
+{% endif %}
+<h2>События журнала</h2>
+<div class="module practice-table"><table><thead><tr><th>Этап</th><th>Уровень</th><th>Внешний ID</th><th>Причина</th></tr></thead><tbody>
+  {% for issue in issues %}<tr><td>{{ issue.stage }}</td><td>{{ issue.severity }}</td><td>{{ issue.external_id|default:"—" }}</td><td>{{ issue.message }}</td></tr>
+  {% empty %}<tr><td colspan="4">Ошибок и предупреждений нет.</td></tr>{% endfor %}
+</tbody></table></div>
+<h2>История изменений</h2>
+<div class="module practice-table"><table><thead><tr><th>Карточка</th><th>Поле</th><th>Было</th><th>Стало</th><th>Время (МСК)</th></tr></thead><tbody>
+  {% for change in changes %}<tr><td>{{ change.vacancy_id }}</td><td>{{ change.field_name }}</td><td>{{ change.old_value|default_if_none:"—" }}</td><td>{{ change.new_value|default_if_none:"—" }}</td><td>{{ change.detected_at|date:"d.m.Y H:i:s" }}</td></tr>
+  {% empty %}<tr><td colspan="5">История пуста.</td></tr>{% endfor %}
+</tbody></table></div>
+<section class="admin-panel admin-copy" aria-labelledby="note-title">
+<h2 id="note-title">Примечание оператора</h2>
+<form method="post" action="{% url 'run_action' run.id 'save-note' %}">{% csrf_token %}
+  <input type="hidden" name="previous" value="{{ run.parameters.operator_note|default:'' }}">
+  <label for="operator-note">Текст примечания</label>
+  <input id="operator-note" type="text" name="note" maxlength="400" size="52" required value="{{ run.parameters.operator_note|default:'' }}">
+  <button class="button">Сохранить примечание</button>
+</form>
+{% if run.parameters.operator_note %}
+<details><summary>Удалить примечание</summary>
+  <form method="post" action="{% url 'run_action' run.id 'delete-note' %}">{% csrf_token %}
+    <input type="hidden" name="previous" value="{{ run.parameters.operator_note }}">
+    <button class="button" name="confirm" value="yes">Подтвердить удаление примечания</button>
+  </form>
+</details>
+{% endif %}
+</section>
+{% endblock %}

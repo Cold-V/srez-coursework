@@ -1,0 +1,115 @@
+.modal-open {
+  overflow: hidden
+}
+
+.site-header,.page-content,.site-footer,.bottom-nav {
+  transition: filter .2s ease
+}
+
+/* Filtering the page also works in WebKit versions without backdrop filters on dialogs. */
+.modal-open .site-header,.modal-open .page-content,.modal-open .site-footer,.modal-open .bottom-nav {
+  filter: blur(3px)
+}
+
+.admin-dialog {
+  width: min(400px,calc(100% - 32px));
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 28px;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 24px 90px rgba(0,0,0,.28),inset 0 1px 0 var(--glass-edge)
+}
+
+.admin-dialog[open] {
+  animation: dialog-in .2s ease both
+}
+
+.admin-dialog::backdrop {
+  background: rgba(0,0,0,.4);
+  animation: backdrop-in .2s ease both
+}
+
+.admin-dialog.is-closing {
+  animation: dialog-out .2s ease both
+}
+
+.admin-dialog.is-closing::backdrop {
+  animation: backdrop-in .2s ease reverse both
+}
+
+.admin-dialog-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px
+}
+
+.admin-dialog h2 {
+  font-size: 24px;
+  line-height: 1.2
+}
+
+.dialog-close {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  margin: -8px -8px -8px 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted);
+  transition: background .2s ease
+}
+
+.dialog-close:hover {
+  background: var(--surface-soft)
+}
+
+#admin-login-description {
+  margin: 14px 0 24px;
+  color: var(--muted);
+  font-size: 13px
+}
+
+.login-error {
+  margin: 0 0 18px;
+  color: var(--error);
+  font-size: 13px
+}
+
+.login-submit {
+  width: 100%;
+  min-height: 46px;
+  margin-top: 6px
+}
+
+.login-submit:disabled {
+  opacity: .65;
+  cursor: wait
+}
+
+@keyframes dialog-in {
+  from { opacity: 0; transform: translateY(8px) scale(.98) }
+  to { opacity: 1; transform: none }
+}
+
+@keyframes dialog-out {
+  to { opacity: 0; transform: translateY(5px) scale(.98) }
+}
+
+@keyframes backdrop-in {
+  from { opacity: 0 }
+  to { opacity: 1 }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  .admin-dialog,.admin-dialog::backdrop {
+    animation: none!important
+  }
+}

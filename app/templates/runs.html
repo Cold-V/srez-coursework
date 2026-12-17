@@ -1,0 +1,18 @@
+{% extends "admin/base_site.html" %}
+{% block content %}
+<div class="admin-panel admin-copy"><p>Две площадки с локальными ответами. Ход загрузки и ошибки доступны в журнале.</p></div>
+<form method="post" action="{% url 'reserve' %}" class="admin-panel admin-form practice-import">
+  {% csrf_token %}
+  {% for field in form %}
+    <div><label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{{ field.errors }}</div>
+  {% endfor %}
+  <input type="submit" value="Создать запуск">
+</form>
+<div class="practice-section-title"><h2>Журнал запусков</h2><span>{{ items|length }}</span></div>
+<div class="module practice-table"><table>
+  <thead><tr><th>Запуск</th><th>Площадка</th><th>Состояние</th><th>Страниц</th><th>Получено</th><th>Новых</th><th>Изменено</th><th>Без изменений</th></tr></thead>
+  <tbody>{% for item in items %}
+  <tr><td><a href="{% url 'run' item.id %}">№ {{ item.id }}</a></td><td>{{ item.source_name }}</td><td><span class="admin-status status-{% if item.parameters.cancelled %}cancelled{% else %}{{ item.status }}{% endif %}">{{ item.status_name }}</span></td><td>{{ item.pages }}</td><td>{{ item.received_count }}</td><td>{{ item.new_count }}</td><td>{{ item.updated_count }}</td><td>{{ item.skipped_count }}</td></tr>
+  {% endfor %}</tbody>
+</table></div>
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends 'jobs/base.html' %}
+{% block content %}
+<section class="hero">
+  <div class="hero-copy"><p class="section-kicker"><span class="status-dot"></span>Работа начинается с понимания</p><h1>Посмотрите<br>на рынок шире.</h1><p class="hero-description">Вакансии, навыки и зарплаты — в одном месте. Найдите своё направление и узнайте, что за ним стоит.</p>
+    <form class="search-box" action="{% url 'vacancies' %}" method="get" role="search">
+      {% if demo_suffix %}<input type="hidden" name="demo" value="1">{% endif %}
+      <svg class="icon" aria-hidden="true"><use href="#icon-search"/></svg>
+      <label class="sr-only" for="home-search">Поиск вакансий</label>
+      <input id="home-search" type="search" name="q" placeholder="Поиск вакансий" maxlength="120">
+      <button class="primary-button" type="submit">Найти<span class="sr-only"> вакансии</span></button>
+    </form>
+    <div class="quick-search"><span>Например:</span><a href="{% url 'vacancies' %}?q=Python{% if demo_suffix %}&amp;demo=1{% endif %}">Python</a><a href="{% url 'vacancies' %}?q=аналитик{% if demo_suffix %}&amp;demo=1{% endif %}">Аналитик</a><a href="{% url 'vacancies' %}?q=SQL{% if demo_suffix %}&amp;demo=1{% endif %}">SQL</a></div>
+  </div>
+  <a href="{% url 'analytics' %}{{ demo_suffix }}" class="market-preview"><div class="preview-heading"><span>Рынок в фокусе</span><svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></div><div class="preview-visual" aria-hidden="true"><div class="preview-column"><i></i><i></i><i></i><i></i></div><div class="preview-column"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="preview-column"><i></i><i></i><i></i><i></i><i></i></div><div class="preview-column"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="preview-column"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="preview-column"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><h2>За каждой вакансией —<br>больше данных.</h2><p>Изучайте навыки, сравнивайте зарплаты и замечайте тенденции.</p><span class="preview-link">Открыть аналитику <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></span><span class="preview-caption">Иллюстрация{% if demo_mode %} · тестовая выборка{% endif %}</span></a>
+</section>
+{% include 'jobs/includes/stats.html' %}
+<section class="vacancy-section"><div class="section-heading"><div><p class="section-kicker">Начните знакомство</p><h2>Вакансии в деталях</h2></div><a class="text-link" href="{% url 'vacancies' %}{{ demo_suffix }}">Смотреть все <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></a></div><div class="job-grid">{% for job in jobs %}{% include 'jobs/includes/job_card.html' %}{% endfor %}</div></section>
+<aside class="demo-notice"><span class="notice-icon" aria-hidden="true">i</span><div>{% if demo_mode %}<h2>Пока знакомимся с интерфейсом</h2><p>Вакансии с пометкой «Тестовая» и указанные в них компании вымышлены. Показатели рассчитаны по демонстрационной выборке.</p>{% else %}<h2>Вакансии из открытых источников</h2><p>Показатели рассчитаны по активной выборке из всех источников.</p>{% endif %}</div><span class="prototype-badge">Прототип 0.1</span></aside>
+<script>
+  (() => {
+    const field = document.getElementById('home-search');
+    // Browsers can match :focus-visible on a text field after a pointer press.
+    field.addEventListener('pointerdown', () => field.form.setAttribute('data-pointer-focus', ''));
+    field.addEventListener('blur', () => field.form.removeAttribute('data-pointer-focus'));
+  })();
+</script>
+{% endblock %}

@@ -1,0 +1,43 @@
+{% load analytics_ui %}
+<section class="chart-panel directions-panel" aria-labelledby="directions-title">
+  <header class="chart-heading"><h2 id="directions-title">Профессиональные роли</h2></header>
+  {% if role_stats.rows %}
+  <p class="chart-footnote">Определены: <strong>{{ role_stats.known }} из {{ stats.total }} · {{ role_stats.percent|floatformat:"-1" }}%</strong><br>Не определены: {{ role_stats.unknown }}.</p>
+  {% include 'jobs/includes/analytics_bars.html' with rows=role_stats.rows show_percent=True %}
+  <p class="chart-footnote">Для «Работы России» роль определяется по названию и согласованности с обязанностями. Покрытие показывает долю публикаций с назначенной ролью. Доли групп рассчитаны от всей выборки, включая неопределённые роли.</p>
+  {% if russian_details %}<p class="chart-footnote">Группы из одной или двух публикаций описывают отдельные объявления.</p>{% endif %}
+  {% if role_stats.has_rub and not russian_details %}
+  <details class="chart-details timeline-table">
+    <summary>Полнота зарплат в RUB по ролям</summary>
+    <div class="chart-details-body">
+      <div class="timeline-table-scroll" tabindex="0" role="region" aria-label="Полнота зарплат в RUB по ролям">
+        <table>
+          <thead><tr><th scope="col">Роль</th><th scope="col">Всего</th><th scope="col">С суммой</th><th scope="col">Две границы</th><th scope="col">Одна граница</th><th scope="col">Период известен</th><th scope="col">Период неизвестен</th></tr></thead>
+          <tbody>
+            {% for row in role_stats.rows %}
+            <tr><th scope="row">{{ row.label }}</th><td>{{ row.count }}</td><td>{{ row.rub }}</td><td>{{ row.both }}</td><td>{{ row.one }}</td><td>{{ row.known }}</td><td>{{ row.unknown }}</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <p class="chart-footnote">Период учитывается среди вакансий хотя бы с одной границей в RUB.</p>
+    </div>
+  </details>
+  {% endif %}
+  {% elif demo_mode %}<p class="chart-footnote">Классификация доступна на реальных данных.</p>
+  {% else %}<p class="chart-footnote">В выбранной области нет вакансий.</p>{% endif %}
+  {% if directions %}
+  <details class="chart-details">
+    <summary>Категории источников</summary>
+    <div class="chart-details-body">
+      {% distribution directions stats.total as profile %}
+      {% include 'jobs/includes/analytics_bars.html' with rows=profile.rows show_percent=True %}
+      {% if profile.other %}
+      <details class="chart-details"><summary>Что входит в «Другие» ({{ profile.other|length }})</summary>
+        <div class="chart-details-body">{% include 'jobs/includes/analytics_bars.html' with rows=profile.other show_percent=True %}</div>
+      </details>
+      {% endif %}
+    </div>
+  </details>
+  {% endif %}
+</section>

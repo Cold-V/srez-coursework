@@ -1,0 +1,15 @@
+<dialog id="admin-login" class="admin-dialog" aria-labelledby="admin-login-title" aria-describedby="admin-login-description">
+  <div class="admin-dialog-heading">
+    <h2 id="admin-login-title">Вход администратора</h2>
+    <button type="button" class="dialog-close" aria-label="Закрыть окно входа"><svg class="icon" aria-hidden="true"><use href="#icon-close"/></svg></button>
+  </div>
+  <p id="admin-login-description">Войдите с учётной записью сотрудника.</p>
+  <form id="admin-login-form" method="post" action="{% url 'admin_modal_login' %}">
+    {% csrf_token %}
+    <div class="form-field"><label for="admin-username">Имя пользователя</label><input id="admin-username" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="150" required autofocus></div>
+    <div class="form-field"><label for="admin-password">Пароль</label><input id="admin-password" type="password" name="password" autocomplete="current-password" required></div>
+    <p id="admin-login-error" class="login-error" role="alert" hidden></p>
+    <button class="primary-button login-submit" type="submit">Войти</button>
+    <span class="sr-only" role="status" id="admin-login-status"></span>
+  </form>
+</dialog>

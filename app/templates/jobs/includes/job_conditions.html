@@ -1,0 +1,4 @@
+{% load vacancy_ui %}
+{% if job.work_format %}<span>{{ job.work_format|condition_label:"work_format" }}</span>{% endif %}
+{% if job.schedule %}<span>{{ job.schedule|condition_label:"schedule" }}</span>{% endif %}
+{% if job.employment %}<span>{{ job.employment|condition_label:"employment" }}</span>{% endif %}

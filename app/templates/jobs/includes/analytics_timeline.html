@@ -1,0 +1,104 @@
+{% load l10n analytics_ui %}
+<section class="chart-panel timeline-panel" aria-labelledby="timeline-title">
+  <header class="chart-heading"><h2 id="timeline-title">Динамика вакансий</h2><span>{{ timeline.zone }} · МСК</span></header>
+  <nav class="skill-tags" aria-label="Интервал динамики">
+    {% for key, option in timeline.periods.items %}
+      <a href="{% querystring period=key timeline_page=None timeline_range=None %}"{% if key == timeline.period %} aria-current="true"{% endif %}>{{ option.0 }}</a>
+    {% endfor %}
+  </nav>
+  {% if not demo_mode %}<nav class="skill-tags timeline-scope" aria-label="Показатель динамики">
+    {% for item in timeline.series %}<a href="{% querystring metric=item.key timeline_page=None %}"{% if item.key == timeline.metric %} aria-current="true"{% endif %}>{{ item.label }}</a>{% endfor %}
+  </nav>
+  {% endif %}
+  <nav class="skill-tags timeline-scope" aria-label="Диапазон динамики">
+    <a href="{% querystring timeline_range=None timeline_page=None %}"{% if not timeline.full %} aria-current="true"{% endif %}>Последние интервалы</a>
+    <a href="{% querystring timeline_range='full' timeline_page=None %}"{% if timeline.full %} aria-current="true"{% endif %}>Вся история · месяцы</a>
+  </nav>
+  {% if not demo_mode and not jobicy_archive %}
+  <nav class="skill-tags timeline-scope" aria-label="Выборка динамики">
+    <a href="{% querystring timeline_scope=None timeline_page=None %}"{% if not timeline.stored_scope %} aria-current="true"{% endif %}>Активные</a>
+    <a href="{% querystring timeline_scope='stored' timeline_page=None %}"{% if timeline.stored_scope %} aria-current="true"{% endif %}>Все сохранённые</a>
+  </nav>
+  {% endif %}
+
+  <p class="chart-footnote timeline-context">
+    {% if demo_mode %}Учебный набор. Доступны только даты публикации.{% else %}
+      Источники динамики: {{ timeline.sources|join:", "|default:"нет доступных" }}.
+      Публикации и первое получение: {% if jobicy_archive %}архив Jobicy{% elif timeline.stored_scope %}все сохранённые{% else %}активная выборка{% endif %}
+      ({{ timeline.publication_count }}). Изменения: история выбранных источников, включая закрытые публикации.
+    {% endif %}
+  </p>
+  {% timeline_plot timeline as plot %}
+  <ul class="chart-list timeline-legend">
+    {% for item in timeline.series %}
+    <li data-series="{{ item.key }}">
+      <i aria-hidden="true"></i><div>
+      <strong>{{ item.label }}</strong>
+      · {{ item.shown }} в периоде, {{ item.total }} всего
+      <small>{{ item.basis }}. {% if item.unknown and not demo_mode %}Без даты: {{ item.unknown }}. {% endif %}{% if item.first %}{{ item.first|date:"d.m.Y" }} — {{ item.last|date:"d.m.Y" }}.{% endif %}</small></div>
+    </li>
+    {% endfor %}
+  </ul>
+
+  {% if timeline.rows %}
+    <p class="chart-footnote timeline-context">Показанный период <strong>{{ timeline.start|date:"d.m.Y" }} — {{ timeline.end|date:"d.m.Y" }}</strong>{% if timeline.full %}. История выбранного показателя; до 120 месяцев на странице.{% endif %}</p>
+    {% if timeline.older != None or timeline.newer != None %}
+    <nav class="skill-tags" aria-label="Период динамики">
+      {% if timeline.older != None %}<a href="{% querystring timeline_page=timeline.older %}">Раньше</a>{% endif %}
+      {% if timeline.newer != None %}<a href="{% querystring timeline_page=timeline.newer %}">Позже</a>{% endif %}
+    </nav>
+    {% endif %}
+    <p class="chart-footnote">{{ plot.label }} · {{ plot.unit }} за интервал. Шкала начинается с нуля. «—» означает недостаточное наблюдение; такой столбец отсутствует. Подтверждённый ноль обозначен отметкой на основании шкалы.</p>
+    {% if plot.has_points %}
+    <div class="timeline">
+      <div class="timeline-scale" aria-hidden="true"><span>{{ plot.ceiling }}</span><span>0</span></div>
+      <div class="timeline-plot" role="img" aria-label="{{ plot.label }}. Точные значения доступны в таблице ниже.">
+        {% for point in plot.points %}
+        <span class="timeline-column" data-series="{{ plot.key }}" data-value="{{ point.count }}" style="--x: {{ point.x|unlocalize }}%; --y: {{ point.y|unlocalize }}%; --bar-width: {{ plot.width|unlocalize }}%" title="{{ point.start|date:'d.m.Y' }} — {{ point.end|date:'d.m.Y' }}: {{ point.count }} {{ plot.unit }}"></span>
+        {% endfor %}
+      </div>
+      <div class="timeline-axis"><span>{{ timeline.start|date:"d.m.Y" }}</span><span>{{ timeline.end|date:"d.m.Y" }}</span></div>
+    </div>
+    {% else %}<p class="chart-empty">В этом периоде нет подтверждённых значений выбранного показателя.</p>{% endif %}
+
+    {% if timeline.types %}
+    <p class="chart-footnote">Типы изменений за период.
+      {% for label, count in timeline.types %}{{ label }}: {{ count }}{% if not forloop.last %} · {% endif %}{% endfor %}.
+      {% if timeline.closed %}Переходов в закрытый статус: {{ timeline.closed }}.{% endif %}
+    </p>
+    {% endif %}
+    <details class="timeline-table">
+      <summary>Значения по интервалам</summary>
+      <p class="chart-footnote">Все три показателя в показанном окне. Полный диапазон каждого показателя доступен через его переключатель.</p>
+      <div class="timeline-table-scroll" tabindex="0" role="region" aria-label="Значения динамики по интервалам">
+        <table>
+          <thead><tr><th scope="col">Период</th>{% for item in timeline.series %}<th scope="col">{{ item.label }}<br><small>{{ item.unit }}</small></th>{% endfor %}
+          {% if not demo_mode %}<th scope="col">Журнал операций</th>{% endif %}</tr></thead>
+          <tbody>
+          {% for row in timeline.rows %}
+            <tr>
+              <th scope="row">{{ row.start|date:"d.m.Y" }}{% if row.end != row.start %}<br>– {{ row.end|date:"d.m.Y" }}{% endif %}</th>
+              {% for count in row.cells %}<td>{{ count|default_if_none:"—" }}</td>{% endfor %}
+              {% if not demo_mode %}
+              <td>
+                Импорт. {% include 'jobs/includes/timeline_observation.html' with counts=row.imports only %}<br>
+                Импорт и проверки статусов. {% include 'jobs/includes/timeline_observation.html' with counts=row.history only %}
+              </td>
+              {% endif %}
+            </tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% if not demo_mode %}<p class="chart-footnote">Состояния подсчитаны по дням для каждого источника. В один день возможны операции с разными исходами.</p>{% endif %}
+    </details>
+  {% else %}<p class="chart-empty">Нет дат и записей журнала для выбранной области.</p>{% endif %}
+  <p class="chart-footnote">График описывает сохранённые публикации вакансий, а не уникальные рабочие места или рост рынка. По умолчанию показаны последние интервалы до последнего события выбранного типа; старые даты доступны через «Раньше» и «Вся история». Первое получение относится к загрузке в систему. Дата изменения показывает момент регистрации, в том числе для закрытия.</p>
+  <details class="chart-details chart-method"><summary>Как рассчитано</summary>
+    <div class="chart-details-body">
+      <p>У «Работы России» использована дата создания карточки. Даты публикаций уже сохранены без времени. Первое получение и регистрация изменений сгруппированы по московскому времени. Календарная неделя начинается в понедельник.</p>
+      <p>Поля, изменённые в одной версии, дают одно событие. Событие может входить в несколько типов. Повторная загрузка с теми же данными не создаёт событие.</p>
+      <p>Журнал показывает статусы по дню завершения операции. Для первых получений и изменений в расчёте нуля нужен успешный запуск по каждому источнику за каждый день интервала без сбоев. При неполном наблюдении и отсутствии событий показано «—». Дни наблюдения отсчитываются по каждому источнику. Успешная загрузка покрывает только запрошенную часть выдачи. Для публикаций отсутствие сохранённых событий обозначено «—»: журнал импорта не подтверждает отсутствие публикаций в источнике. Пропущенная дата не подменяется датой загрузки.</p>
+    </div>
+  </details>
+</section>

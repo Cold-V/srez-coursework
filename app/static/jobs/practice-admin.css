@@ -1,0 +1,18 @@
+.practice-import { max-width: none; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 12px 18px; }
+.practice-import > div { flex: 1 1 150px; }
+.practice-import select, .practice-import input { box-sizing: border-box; width: 100%; }
+.practice-import input[type="submit"] { width: auto; margin-top: 23px; }
+.practice-table { overflow-x: auto; }
+.practice-table table { width: 100%; }
+.practice-table th { white-space: nowrap; }
+.practice-section-title { display: flex; align-items: center; gap: 10px; }
+.practice-metrics > div { padding: 14px; }
+.practice-metrics strong { display: block; font-size: 1.35rem; }
+.run-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: start; margin-bottom: 20px; }
+.run-actions summary { cursor: pointer; color: var(--accent); }
+#user-tools { gap: 12px; }
+ul.messagelist li.error { background-position: 16px 50%; padding-inline-start: 38px; }
+.practice-metrics { grid-template-columns: repeat(auto-fit, minmax(128px, 1fr)); }
+.run-actions .button { padding: 8px 14px; }
+
+#operator-note { max-width: 100%; box-sizing: border-box; }

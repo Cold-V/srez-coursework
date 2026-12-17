@@ -1,0 +1,26 @@
+{% extends 'jobs/base.html' %}
+{% load static vacancy_ui %}
+{% block title %}Вакансии — Срез{% endblock %}
+{% block page_scripts %}<script src="{% static 'jobs/catalog.js' %}?v=20261110-letter-glitch" defer></script>{% endblock %}
+{% block content %}
+<header class="catalog-heading">
+  <div class="catalog-title">
+    <h1>Вакансии</h1>
+    <p class="results-count" role="status">Найдено <strong>{{ jobs|length }}</strong> {{ jobs|length|vacancy_plural }}</p>
+  </div>
+  <div class="catalog-controls">
+    <div class="view-switch" role="group" aria-label="Вид вакансий" hidden>
+      <button type="button" data-view="cards" aria-pressed="true" aria-controls="vacancy-results"><svg class="icon" aria-hidden="true"><use href="#icon-grid"/></svg>Карточки</button>
+      <button type="button" data-view="list" aria-pressed="false" aria-controls="vacancy-results"><svg class="icon" aria-hidden="true"><use href="#icon-list"/></svg>Список</button>
+    </div>
+    <span class="muted results-order"{% if not jobs %} hidden{% endif %}>Сначала новые</span>
+  </div>
+</header>
+<div class="catalog-layout">
+  <aside class="filters-panel"><form action="{% url 'vacancies' %}" method="get">{% if demo_suffix %}<input type="hidden" name="demo" value="1">{% endif %}<div class="filter-heading"><h2>Поиск и фильтры</h2><a href="{% url 'vacancies' %}{{ demo_suffix }}" data-reset-filters>Сбросить</a></div>{% for field in form %}<div class="form-field">{{ field.label_tag }}{{ field }}{% if field.help_text %}<small class="field-help" id="{{ field.auto_id }}_helptext">{{ field.help_text }}</small>{% endif %}{{ field.errors }}</div>{% endfor %}<noscript><button class="primary-button" type="submit">Применить фильтры</button></noscript></form><p class="filter-note">{% if demo_mode %}Пометка «Тестовая» обозначает учебные примеры. {% else %}Реальные вакансии из открытых источников. {% endif %}Комбинируйте фильтры, чтобы уточнить поиск.</p></aside>
+  <section class="results" aria-label="Результаты поиска">
+    <div class="results-feedback">{% if form.errors %}<div class="form-error" role="alert">Проверьте значения фильтров. Результаты появятся после исправления.</div>{% endif %}</div>
+    <div class="results-list" id="vacancy-results" data-view="cards">{% for job in jobs %}{% include 'jobs/includes/job_card.html' %}{% empty %}<div class="empty-state"><svg class="icon" aria-hidden="true"><use href="#icon-search"/></svg><h2>Пока ничего не нашлось</h2><p>Попробуйте другой запрос или уберите часть фильтров. {% if demo_mode %}Тестовая выборка небольшая.{% endif %}</p><a class="primary-button" href="{% url 'vacancies' %}{{ demo_suffix }}" data-reset-filters>Сбросить фильтры</a></div>{% endfor %}</div>
+  </section>
+</div>
+{% endblock %}

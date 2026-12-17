@@ -1,0 +1,194 @@
+:root, :root[data-theme=light] {
+  --bg: #f5f5f5;
+  --surface: #fff;
+  --surface-soft: #ededed;
+  --text: #202020;
+  --muted: #646464;
+  --line: #dedede;
+  --accent: #285bd7;
+  --accent-soft: #e9efff;
+  --action: #285bd7;
+  --action-hover: #204cb8;
+  --action-active: #1a3e97;
+  --glass-opacity: .28;
+  --card-glass-opacity: .24;
+  --glass-blur: 24px;
+  --card-glass-blur: 14px;
+  --glass: rgba(250,250,250,var(--glass-opacity));
+  --card-glass: rgba(255,255,255,var(--card-glass-opacity));
+  --glass-edge: rgba(255,255,255,.85);
+  --nav-active: rgba(0,0,0,.09);
+  --nav-hover: rgba(0,0,0,.045);
+  --error: #a42626;
+  --shadow: 0 12px 32px rgba(0,0,0,.12);
+  --radius: 24px;
+  --radius-pill: 999px;
+  --control-inset: 8px;
+  --control-height: 44px;
+  color-scheme: light;
+  font-family: -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  font-synthesis: none
+}
+
+:root[data-theme=dark] {
+  --bg: #0c0c0c;
+  --surface: #191919;
+  --surface-soft: #242424;
+  --text: #f1f1f1;
+  --muted: #ababab;
+  --line: #363636;
+  --accent: #94b5ff;
+  --accent-soft: #282828;
+  --glass-opacity: .30;
+  --card-glass-opacity: .22;
+  --glass: rgba(32,32,32,var(--glass-opacity));
+  --card-glass: rgba(34,34,34,var(--card-glass-opacity));
+  --glass-edge: rgba(255,255,255,.22);
+  --nav-active: rgba(255,255,255,.13);
+  --nav-hover: rgba(255,255,255,.07);
+  --error: #ffacac;
+  --shadow: 0 12px 32px rgba(0,0,0,.35);
+  color-scheme: dark
+}
+
+.brand-symbol {
+  height: 30px;
+  width: 30px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  transform: skewY(-20deg)
+}
+
+.brand-symbol i {
+  width: 6px;
+  height: 20px;
+  border-radius: 3px;
+  background: var(--accent)
+}
+
+.brand-symbol i:nth-child(2) {
+  height: 30px
+}
+
+.theme-control {
+  position: relative;
+  z-index: 30
+}
+
+.theme-toggle {
+  display: grid;
+  place-items: center;
+  width: var(--control-height);
+  height: var(--control-height);
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--text);
+  transition: background .18s ease
+}
+
+.theme-toggle:hover,.theme-toggle[aria-expanded=true] {
+  background: var(--surface-soft)
+}
+
+.theme-control .icon {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0
+}
+
+.theme-menu {
+  border: 1px solid var(--line);
+  background: var(--surface)
+}
+
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) and (background:color-mix(in srgb,white,transparent)) {
+  .theme-menu {
+    background: color-mix(in srgb,var(--surface) var(--control-glass-opacity,86%),transparent);
+    -webkit-backdrop-filter: blur(var(--card-glass-blur));
+    backdrop-filter: blur(var(--card-glass-blur))
+  }
+}
+
+.theme-menu {
+  --control-glass-opacity: 94%;
+  position: absolute;
+  right: 0;
+  top: calc(100% + 10px);
+  display: grid;
+  gap: 6px;
+  width: 196px;
+  padding: var(--control-inset);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-4px);
+  transition: opacity .16s ease,transform .16s ease,visibility .16s
+}
+
+.theme-control.is-open .theme-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition-duration: .16s,.16s,0s
+}
+
+.theme-menu button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: var(--control-height);
+  padding: 8px 12px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  background: var(--nav-hover);
+  color: var(--text);
+  font-size: 13px;
+  text-align: left;
+  outline-offset: 1px;
+  transition: background .16s ease
+}
+
+@media (hover:hover) {
+  .theme-menu button:hover {
+    background: var(--nav-active)
+  }
+}
+
+.theme-menu button[aria-checked=true] {
+  background: var(--accent-soft);
+  border-color: var(--line);
+  border-color: color-mix(in srgb,var(--accent) 28%,var(--line));
+  font-weight: 600
+}
+
+.theme-check {
+  margin-left: auto;
+  color: var(--accent);
+  visibility: hidden
+}
+
+.theme-menu [aria-checked=true] .theme-check {
+  visibility: visible
+}
+
+.theme-icons {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-control *, .theme-control *::before, .theme-control *::after {
+    transition: none
+  }
+}

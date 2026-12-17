@@ -1,0 +1,20 @@
+<section class="chart-panel geography-panel" aria-labelledby="geography-title">
+  <header class="chart-heading"><h2 id="geography-title">География вакансий</h2></header>
+  <p class="salary-context">Ни город, ни регион не определены у {{ geography.unknown }} из {{ stats.total }} публикаций.</p>
+  {% for field, group in geography.groups.items %}
+  <section class="geography-group" aria-labelledby="geo-{{ field }}">
+    <h3 id="geo-{{ field }}">{% if field == 'city' %}Города{% else %}Регионы публикации{% endif %}</h3>
+    <p class="chart-footnote">Учтено <strong>{{ group.known }} из {{ stats.total }}{% if stats.total %} · {{ group.percent|floatformat:"-1" }}%{% endif %}</strong>. Исключено {{ group.unknown }} без известного {% if field == 'city' %}города{% else %}региона{% endif %}.</p>
+    {% if group.rows %}
+    {% include 'jobs/includes/analytics_bars.html' with rows=group.rows|slice:":5" show_percent=True %}
+    {% if group.rows|length > 5 %}
+    <details class="chart-details">
+      <summary>{% if field == 'city' %}Остальные города{% else %}Остальные регионы{% endif %} ({{ group.rows|length|add:"-5" }})</summary>
+      <div class="chart-details-body">{% include 'jobs/includes/analytics_bars.html' with rows=group.rows|slice:"5:" show_percent=True %}</div>
+    </details>
+    {% endif %}
+    {% endif %}
+  </section>
+  {% endfor %}
+  <p class="chart-footnote">Доли рассчитаны от всей выборки. Город учитывается при однозначном адресе. Регион указывает, где размещена публикация. География допуска к удалённой работе учитывается отдельно. Один или два объявления в группе показывают единичные наблюдения.</p>
+</section>

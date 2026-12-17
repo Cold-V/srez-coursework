@@ -1,0 +1,1 @@
+{% load vacancy_ui %}{{ job.salary_display }}{% if job.salary_min != None or job.salary_max != None %}{% with period=job.salary_period|salary_period_label %}{% if period %}<span> / {{ period }}</span>{% elif job.origin == 'api' %}<span> · период не указан</span>{% endif %}{% endwith %}{% endif %}
