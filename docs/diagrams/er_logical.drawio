@@ -1,120 +1,145 @@
 <?xml version='1.0' encoding='utf-8'?>
-<mxfile host="Electron" compressed="false">
-  <diagram name="Логическая модель данных" id="model">
-    <mxGraphModel dx="1196" dy="1413" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="1200" pageHeight="700" background="#FFFFFF" math="0" shadow="0">
+<mxfile host="app.diagrams.net" compressed="false">
+  <diagram name="er_logical" id="er_logical">
+    <mxGraphModel grid="1" gridSize="10" page="1" pageWidth="1320" pageHeight="750" pageScale="1" background="#FFFFFF" guides="1" math="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
-        <mxCell id="source" parent="1" style="fontFamily=Arial;fontColor=#18252D;strokeColor=#40535D;strokeWidth=1.6;rounded=0;html=0;fillColor=#FFFFFF;" value="" vertex="1">
-          <mxGeometry height="147" width="239" x="25" y="73" as="geometry" />
+        <mxCell id="2" parent="1" value="" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=17;fontColor=#18252D;strokeColor=#40535D;strokeWidth=2;rounded=0;fillColor=#EAF2F8;align=center;verticalAlign=middle;spacing=6;fillColor=#FFFFFF;" vertex="1">
+          <mxGeometry as="geometry" x="30" y="60" width="345" height="148" />
         </mxCell>
-        <mxCell id="source-title" parent="source" style="fontFamily=Arial;fontColor=#18252D;strokeColor=#40535D;strokeWidth=1.6;rounded=0;html=0;fillColor=#EAF2F8;fontStyle=1;fontSize=19;" value="Источник" vertex="1">
-          <mxGeometry height="38" width="239" as="geometry" />
+        <mxCell id="3" parent="1" value="&lt;b&gt;Источник&lt;/b&gt;" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=17;fontColor=#18252D;strokeColor=#40535D;strokeWidth=2;rounded=0;fillColor=#EAF2F8;align=center;verticalAlign=middle;spacing=6;" vertex="1">
+          <mxGeometry as="geometry" x="30" y="60" width="345" height="42" />
         </mxCell>
-        <mxCell id="text-1" parent="source" style="fontFamily=Arial;fontColor=#18252D;text;strokeColor=none;fillColor=none;html=0;fontSize=17;whiteSpace=wrap;align=left;verticalAlign=top;spacingLeft=3;" value="PK  идентификатор&#10;AK  код профиля&#10;название, адрес&#10;адаптер, сегмент" vertex="1">
-          <mxGeometry height="101" width="221" x="9" y="42" as="geometry" />
+        <mxCell id="4" parent="1" value="PK  Идентификатор&lt;br&gt;AK  Код профиля&lt;br&gt;Название, адрес, адаптер&lt;br&gt;Сегмент" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=17;fontColor=#18252D;strokeColor=#40535D;strokeWidth=2;text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;align=left;verticalAlign=top;spacingTop=7;fontSize=17;" vertex="1">
+          <mxGeometry as="geometry" x="40" y="104" width="325" height="102" />
         </mxCell>
-        <mxCell id="run" parent="1" style="fontFamily=Arial;fontColor=#18252D;strokeColor=#40535D;strokeWidth=1.6;rounded=0;html=0;fillColor=#FFFFFF;" value="" vertex="1">
-          <mxGeometry height="147" width="259" x="333" y="73" as="geometry" />
+        <mxCell id="5" parent="1" value="" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=17;fontColor=#18252D;strokeColor=#40535D;strokeWidth=2;rounded=0;fillColor=#EAF2F8;align=center;verticalAlign=middle;spacing=6;fillColor=#FFFFFF;" vertex="1">
+          <mxGeometry as="geometry" x="492" y="60" width="345" height="156" />
         </mxCell>
-        <mxCell id="run-title" parent="run" style="fontFamily=Arial;fontColor=#18252D;strokeColor=#40535D;strokeWidth=1.6;rounded=0;html=0;fillColor=#EAF2F8;fontStyle=1;fontSize=19;" value="Запуск импорта" vertex="1">
-          <mxGeometry height="38" width="259" as="geometry" />
+        <mxCell id="6" parent="1" value="&lt;b&gt;Запуск импорта&lt;/b&gt;" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=17;fontColor=#18252D;strokeColor=#40535D;strokeWidth=2;rounded=0;fillColor=#EAF2F8;align=center;verticalAlign=middle;spacing=6;" vertex="1">
+          <mxGeometry as="geometry" x="492" y="60" width="345" height="42" />
         </mxCell>
-        <mxCell id="text-2" parent="run" style="fontFamily=Arial;fontColor=#18252D;text;strokeColor=none;fillColor=none;html=0;fontSize=17;whiteSpace=wrap;align=left;verticalAlign=top;spacingLeft=3;" value="PK  идентификатор&#10;FK  источник, учётная запись&#10;параметры, состояние&#10;время, счётчики" vertex="1">
-          <mxGeometry height="101" width="241" x="9" y="42" as="geometry" />
+        <mxCell id="7" parent="1" value="PK  Идентификатор&lt;br&gt;FK  Источник и инициатор&lt;br&gt;Режим и параметры&lt;br&gt;Состояние, время, счётчики" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=17;fontColor=#18252D;strokeColor=#40535D;strokeWidth=2;text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;align=left;verticalAlign=top;spacingTop=7;fontSize=17;" vertex="1">
+          <mxGeometry as="geometry" x="502" y="104" width="325" height="110" />
         </mxCell>
-        <mxCell id="account" parent="1" style="fontFamily=Arial;fontColor=#18252D;strokeColor=#40535D;strokeWidth=1.6;rounded=0;html=0;fillColor=#FFFFFF;" value="" vertex="1">
-          <mxGeometry height="124" width="238" x="663" y="84.5" as="geometry" />
+        <mxCell id="8" parent="1" value="" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=17;fontColor=#18252D;strokeColor=#40535D;strokeWidth=2;rounded=0;fillColor=#EAF2F8;align=center;verticalAlign=middle;spacing=6;fillColor=#FFFFFF;" vertex="1">
+          <mxGeometry as="geometry" x="950" y="60" width="345" height="130" />
         </mxCell>
-        <mxCell id="account-title" parent="account" style="fontFamily=Arial;fontColor=#18252D;strokeColor=#40535D;strokeWidth=1.6;rounded=0;html=0;fillColor=#EAF2F8;fontStyle=1;fontSize=19;" value="Учётная запись" vertex="1">
-          <mxGeometry height="38" width="238" as="geometry" />
+        <mxCell id="9" parent="1" value="&lt;b&gt;Учётная запись&lt;/b&gt;" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=17;fontColor=#18252D;strokeColor=#40535D;strokeWidth=2;rounded=0;fillColor=#EAF2F8;align=center;verticalAlign=middle;spacing=6;" vertex="1">
+          <mxGeometry as="geometry" x="950" y="60" width="345" height="42" />
         </mxCell>
-        <mxCell id="text-3" parent="account" style="fontFamily=Arial;fontColor=#18252D;text;strokeColor=none;fillColor=none;html=0;fontSize=17;whiteSpace=wrap;align=left;verticalAlign=top;spacingLeft=3;" value="PK  идентификатор&#10;AK  имя входа&#10;доступ администратора" vertex="1">
-          <mxGeometry height="78" width="220" x="9" y="42" as="geometry" />
+        <mxCell id="10" parent="1" value="PK  Идентификатор&lt;br&gt;AK  Имя входа&lt;br&gt;Право запуска" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=17;fontColor=#18252D;strokeColor=#40535D;strokeWidth=2;text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;align=left;verticalAlign=top;spacingTop=7;fontSize=17;" vertex="1">
+          <mxGeometry as="geometry" x="960" y="104" width="325" height="84" />
         </mxCell>
-        <mxCell id="issue" parent="1" style="fontFamily=Arial;fontColor=#18252D;strokeColor=#40535D;strokeWidth=1.6;rounded=0;html=0;fillColor=#FFFFFF;" value="" vertex="1">
-          <mxGeometry height="147" width="247" x="927" y="263" as="geometry" />
+        <mxCell id="11" parent="1" value="" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=17;fontColor=#18252D;strokeColor=#40535D;strokeWidth=2;rounded=0;fillColor=#EAF2F8;align=center;verticalAlign=middle;spacing=6;fillColor=#FFFFFF;" vertex="1">
+          <mxGeometry as="geometry" x="30" y="310" width="345" height="227" />
         </mxCell>
-        <mxCell id="issue-title" parent="issue" style="fontFamily=Arial;fontColor=#18252D;strokeColor=#40535D;strokeWidth=1.6;rounded=0;html=0;fillColor=#EAF2F8;fontStyle=1;fontSize=19;" value="Ошибка импорта" vertex="1">
-          <mxGeometry height="38" width="247" as="geometry" />
+        <mxCell id="12" parent="1" value="&lt;b&gt;Вакансия&lt;/b&gt;" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=17;fontColor=#18252D;strokeColor=#40535D;strokeWidth=2;rounded=0;fillColor=#EAF2F8;align=center;verticalAlign=middle;spacing=6;" vertex="1">
+          <mxGeometry as="geometry" x="30" y="310" width="345" height="42" />
         </mxCell>
-        <mxCell id="text-4" parent="issue" style="fontFamily=Arial;fontColor=#18252D;text;strokeColor=none;fillColor=none;html=0;fontSize=17;whiteSpace=wrap;align=left;verticalAlign=top;spacingLeft=3;" value="PK  идентификатор&#10;FK  запуск&#10;этап, уровень, причина&#10;время, внешний ID?" vertex="1">
-          <mxGeometry height="101" width="229" x="9" y="42" as="geometry" />
+        <mxCell id="13" parent="1" value="PK  Идентификатор&lt;br&gt;FK  Источник&lt;br&gt;AK  Источник и внешний ID&lt;br&gt;Название, ссылка и дата публикации&lt;br&gt;Первое и последнее получение&lt;br&gt;Исходная зарплата и период&lt;br&gt;Курс, номинал и дата курса&lt;br&gt;Границы в ₽ и ₽/мес." style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=17;fontColor=#18252D;strokeColor=#40535D;strokeWidth=2;text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;align=left;verticalAlign=top;spacingTop=7;fontSize=17;" vertex="1">
+          <mxGeometry as="geometry" x="40" y="354" width="325" height="181" />
         </mxCell>
-        <mxCell id="vacancy" parent="1" style="fontFamily=Arial;fontColor=#18252D;strokeColor=#40535D;strokeWidth=1.6;rounded=0;html=0;fillColor=#FFFFFF;" value="" vertex="1">
-          <mxGeometry height="170" width="239" x="25" y="370" as="geometry" />
+        <mxCell id="14" parent="1" value="" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=17;fontColor=#18252D;strokeColor=#40535D;strokeWidth=2;rounded=0;fillColor=#EAF2F8;align=center;verticalAlign=middle;spacing=6;fillColor=#FFFFFF;" vertex="1">
+          <mxGeometry as="geometry" x="492" y="310" width="345" height="181" />
         </mxCell>
-        <mxCell id="vacancy-title" parent="vacancy" style="fontFamily=Arial;fontColor=#18252D;strokeColor=#40535D;strokeWidth=1.6;rounded=0;html=0;fillColor=#EAF2F8;fontStyle=1;fontSize=19;" value="Вакансия" vertex="1">
-          <mxGeometry height="38" width="239" as="geometry" />
+        <mxCell id="15" parent="1" value="&lt;b&gt;Изменение вакансии&lt;/b&gt;" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=17;fontColor=#18252D;strokeColor=#40535D;strokeWidth=2;rounded=0;fillColor=#EAF2F8;align=center;verticalAlign=middle;spacing=6;" vertex="1">
+          <mxGeometry as="geometry" x="492" y="310" width="345" height="42" />
         </mxCell>
-        <mxCell id="text-5" parent="vacancy" style="fontFamily=Arial;fontColor=#18252D;text;strokeColor=none;fillColor=none;html=0;fontSize=17;whiteSpace=wrap;align=left;verticalAlign=top;spacingLeft=3;" value="PK  идентификатор&#10;FK  источник&#10;AK  источник и внешний ID&#10;поля карточки, статус&#10;даты публикации и загрузки" vertex="1">
-          <mxGeometry height="124" width="221" x="9" y="42" as="geometry" />
+        <mxCell id="16" parent="1" value="PK  Идентификатор&lt;br&gt;FK  Вакансия и запуск&lt;br&gt;Источник обеих ссылок&lt;br&gt;Поле, было, стало, время" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=17;fontColor=#18252D;strokeColor=#40535D;strokeWidth=2;text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;align=left;verticalAlign=top;spacingTop=7;fontSize=17;" vertex="1">
+          <mxGeometry as="geometry" x="502" y="354" width="325" height="135" />
         </mxCell>
-        <mxCell id="change" parent="1" style="fontFamily=Arial;fontColor=#18252D;strokeColor=#40535D;strokeWidth=1.6;rounded=0;html=0;fillColor=#FFFFFF;" value="" vertex="1">
-          <mxGeometry height="147" width="259" x="333" y="370" as="geometry" />
+        <mxCell id="17" parent="1" value="" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=17;fontColor=#18252D;strokeColor=#40535D;strokeWidth=2;rounded=0;fillColor=#EAF2F8;align=center;verticalAlign=middle;spacing=6;fillColor=#FFFFFF;" vertex="1">
+          <mxGeometry as="geometry" x="950" y="310" width="345" height="149" />
         </mxCell>
-        <mxCell id="change-title" parent="change" style="fontFamily=Arial;fontColor=#18252D;strokeColor=#40535D;strokeWidth=1.6;rounded=0;html=0;fillColor=#EAF2F8;fontStyle=1;fontSize=19;" value="Изменение вакансии" vertex="1">
-          <mxGeometry height="38" width="259" as="geometry" />
+        <mxCell id="18" parent="1" value="&lt;b&gt;Событие импорта&lt;/b&gt;" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=17;fontColor=#18252D;strokeColor=#40535D;strokeWidth=2;rounded=0;fillColor=#EAF2F8;align=center;verticalAlign=middle;spacing=6;" vertex="1">
+          <mxGeometry as="geometry" x="950" y="310" width="345" height="42" />
         </mxCell>
-        <mxCell id="text-6" parent="change" style="fontFamily=Arial;fontColor=#18252D;text;strokeColor=none;fillColor=none;html=0;fontSize=17;whiteSpace=wrap;align=left;verticalAlign=top;spacingLeft=3;" value="PK  идентификатор&#10;FK  вакансия, запуск&#10;источник обеих ссылок&#10;поле, было, стало, время" vertex="1">
-          <mxGeometry height="101" width="241" x="9" y="42" as="geometry" />
+        <mxCell id="19" parent="1" value="PK  Идентификатор&lt;br&gt;FK  Запуск&lt;br&gt;Этап, важность и причина&lt;br&gt;Внешний ID, время" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=17;fontColor=#18252D;strokeColor=#40535D;strokeWidth=2;text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;align=left;verticalAlign=top;spacingTop=7;fontSize=17;" vertex="1">
+          <mxGeometry as="geometry" x="960" y="354" width="325" height="103" />
         </mxCell>
-        <mxCell id="junction" parent="1" style="fontFamily=Arial;fontColor=#18252D;strokeColor=#40535D;strokeWidth=1.6;rounded=0;html=0;fillColor=#FFFFFF;" value="" vertex="1">
-          <mxGeometry height="101" width="238" x="663" y="502" as="geometry" />
+        <mxCell id="20" parent="1" value="" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=17;fontColor=#18252D;strokeColor=#40535D;strokeWidth=2;rounded=0;fillColor=#EAF2F8;align=center;verticalAlign=middle;spacing=6;fillColor=#FFFFFF;" vertex="1">
+          <mxGeometry as="geometry" x="30" y="638" width="345" height="112" />
         </mxCell>
-        <mxCell id="junction-title" parent="junction" style="fontFamily=Arial;fontColor=#18252D;strokeColor=#40535D;strokeWidth=1.6;rounded=0;html=0;fillColor=#EAF2F8;fontStyle=1;fontSize=19;" value="Навык вакансии" vertex="1">
-          <mxGeometry height="38" width="238" as="geometry" />
+        <mxCell id="21" parent="1" value="&lt;b&gt;Навык вакансии&lt;/b&gt;" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=17;fontColor=#18252D;strokeColor=#40535D;strokeWidth=2;rounded=0;fillColor=#EAF2F8;align=center;verticalAlign=middle;spacing=6;" vertex="1">
+          <mxGeometry as="geometry" x="30" y="638" width="345" height="42" />
         </mxCell>
-        <mxCell id="text-7" parent="junction" style="fontFamily=Arial;fontColor=#18252D;text;strokeColor=none;fillColor=none;html=0;fontSize=17;whiteSpace=wrap;align=left;verticalAlign=top;spacingLeft=3;" value="PK, FK  вакансия&#10;PK, FK  навык" vertex="1">
-          <mxGeometry height="55" width="220" x="9" y="42" as="geometry" />
+        <mxCell id="22" parent="1" value="PK, FK  Вакансия&lt;br&gt;PK, FK  Навык" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=17;fontColor=#18252D;strokeColor=#40535D;strokeWidth=2;text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;align=left;verticalAlign=top;spacingTop=7;fontSize=17;" vertex="1">
+          <mxGeometry as="geometry" x="40" y="682" width="325" height="66" />
         </mxCell>
-        <mxCell id="skill" parent="1" style="fontFamily=Arial;fontColor=#18252D;strokeColor=#40535D;strokeWidth=1.6;rounded=0;html=0;fillColor=#FFFFFF;" value="" vertex="1">
-          <mxGeometry height="101" width="238" x="663" y="340" as="geometry" />
+        <mxCell id="23" parent="1" value="" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=17;fontColor=#18252D;strokeColor=#40535D;strokeWidth=2;rounded=0;fillColor=#EAF2F8;align=center;verticalAlign=middle;spacing=6;fillColor=#FFFFFF;" vertex="1">
+          <mxGeometry as="geometry" x="492" y="638" width="345" height="112" />
         </mxCell>
-        <mxCell id="skill-title" parent="skill" style="fontFamily=Arial;fontColor=#18252D;strokeColor=#40535D;strokeWidth=1.6;rounded=0;html=0;fillColor=#EAF2F8;fontStyle=1;fontSize=19;" value="Навык" vertex="1">
-          <mxGeometry height="38" width="238" as="geometry" />
+        <mxCell id="24" parent="1" value="&lt;b&gt;Навык&lt;/b&gt;" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=17;fontColor=#18252D;strokeColor=#40535D;strokeWidth=2;rounded=0;fillColor=#EAF2F8;align=center;verticalAlign=middle;spacing=6;" vertex="1">
+          <mxGeometry as="geometry" x="492" y="638" width="345" height="42" />
         </mxCell>
-        <mxCell id="text-8" parent="skill" style="fontFamily=Arial;fontColor=#18252D;text;strokeColor=none;fillColor=none;html=0;fontSize=17;whiteSpace=wrap;align=left;verticalAlign=top;spacingLeft=3;" value="PK  идентификатор&#10;AK  название" vertex="1">
-          <mxGeometry height="55" width="220" x="9" y="42" as="geometry" />
+        <mxCell id="25" parent="1" value="PK  Идентификатор&lt;br&gt;AK  Название" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=17;fontColor=#18252D;strokeColor=#40535D;strokeWidth=2;text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;align=left;verticalAlign=top;spacingTop=7;fontSize=17;" vertex="1">
+          <mxGeometry as="geometry" x="502" y="682" width="325" height="66" />
         </mxCell>
-        <mxCell id="edge-9" edge="1" parent="1" source="source" style="fontFamily=Arial;fontColor=#18252D;strokeColor=#40535D;strokeWidth=1.6;noEdgeStyle=1;endArrow=none;startArrow=none;html=0;exitX=1;exitY=0.5;entryX=0;entryY=0.5;startArrow=ERmandOne;startFill=0;startSize=12;endArrow=ERzeroToMany;endFill=0;endSize=12;" target="run">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="26" parent="1" value="" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=17;fontColor=#18252D;strokeColor=#40535D;strokeWidth=2;rounded=0;fillColor=#EAF2F8;align=center;verticalAlign=middle;spacing=6;fillColor=#FFFFFF;" vertex="1">
+          <mxGeometry as="geometry" x="950" y="638" width="345" height="112" />
         </mxCell>
-        <mxCell id="edge-10" edge="1" parent="1" source="source" style="fontFamily=Arial;fontColor=#18252D;strokeColor=#40535D;strokeWidth=1.6;noEdgeStyle=1;endArrow=none;startArrow=none;html=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;startArrow=ERmandOne;startFill=0;startSize=12;endArrow=ERzeroToMany;endFill=0;endSize=12;" target="vacancy">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="27" parent="1" value="&lt;b&gt;Режим базы&lt;/b&gt;" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=17;fontColor=#18252D;strokeColor=#40535D;strokeWidth=2;rounded=0;fillColor=#EAF2F8;align=center;verticalAlign=middle;spacing=6;" vertex="1">
+          <mxGeometry as="geometry" x="950" y="638" width="345" height="42" />
         </mxCell>
-        <mxCell id="edge-11" edge="1" parent="1" source="run" style="fontFamily=Arial;fontColor=#18252D;strokeColor=#40535D;strokeWidth=1.6;noEdgeStyle=1;endArrow=none;startArrow=none;html=0;exitX=1;exitY=0.5;entryX=0;entryY=0.5;startArrow=ERzeroToMany;startFill=0;startSize=12;endArrow=ERmandOne;endFill=0;endSize=12;" target="account">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="28" parent="1" value="PK  Признак единственной записи&lt;br&gt;Режим: демонстрационный / реальный" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=17;fontColor=#18252D;strokeColor=#40535D;strokeWidth=2;text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;align=left;verticalAlign=top;spacingTop=7;fontSize=17;" vertex="1">
+          <mxGeometry as="geometry" x="960" y="682" width="325" height="66" />
         </mxCell>
-        <mxCell id="edge-12" edge="1" parent="1" source="run" style="fontFamily=Arial;fontColor=#18252D;strokeColor=#40535D;strokeWidth=1.6;noEdgeStyle=1;endArrow=none;startArrow=none;html=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;startArrow=ERmandOne;startFill=0;startSize=12;endArrow=ERzeroToMany;endFill=0;endSize=12;" target="change">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="29" parent="1" value="" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=17;fontColor=#18252D;strokeColor=#40535D;strokeWidth=2;edgeStyle=segmentEdgeStyle;rounded=0;jettySize=0;orthogonalLoop=1;endArrow=ERzeroToMany;endSize=8;endFill=0;dashed=0;dashPattern=6 4;startArrow=ERmandOne;startSize=9;endSize=10;" edge="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="375" y="122" />
+            <mxPoint as="targetPoint" x="492" y="122" />
+          </mxGeometry>
         </mxCell>
-        <mxCell id="edge-13" edge="1" parent="1" source="vacancy" style="fontFamily=Arial;fontColor=#18252D;strokeColor=#40535D;strokeWidth=1.6;noEdgeStyle=1;endArrow=none;startArrow=none;html=0;exitX=1;exitY=0.43;entryX=0;entryY=0.5;startArrow=ERmandOne;startFill=0;startSize=12;endArrow=ERzeroToMany;endFill=0;endSize=12;" target="change">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="30" parent="1" value="" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=17;fontColor=#18252D;strokeColor=#40535D;strokeWidth=2;edgeStyle=segmentEdgeStyle;rounded=0;jettySize=0;orthogonalLoop=1;endArrow=ERzeroToMany;endSize=8;endFill=0;dashed=0;dashPattern=6 4;startArrow=ERmandOne;startSize=9;endSize=10;" edge="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="950" y="122" />
+            <mxPoint as="targetPoint" x="837" y="122" />
+          </mxGeometry>
         </mxCell>
-        <mxCell id="edge-14" edge="1" parent="1" source="run" style="fontFamily=Arial;fontColor=#18252D;strokeColor=#40535D;strokeWidth=1.6;noEdgeStyle=1;endArrow=none;startArrow=none;html=0;exitX=1;exitY=0.68;entryX=0.5;entryY=0;startArrow=ERmandOne;startFill=0;startSize=12;endArrow=ERzeroToMany;endFill=0;endSize=12;" target="issue">
-          <mxGeometry relative="1" as="geometry">
+        <mxCell id="31" parent="1" value="" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=17;fontColor=#18252D;strokeColor=#40535D;strokeWidth=2;edgeStyle=segmentEdgeStyle;rounded=0;jettySize=0;orthogonalLoop=1;endArrow=ERzeroToMany;endSize=8;endFill=0;dashed=0;dashPattern=6 4;startArrow=ERmandOne;startSize=9;endSize=10;" edge="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="175" y="208" />
+            <mxPoint as="targetPoint" x="175" y="310" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="32" parent="1" value="" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=17;fontColor=#18252D;strokeColor=#40535D;strokeWidth=2;edgeStyle=segmentEdgeStyle;rounded=0;jettySize=0;orthogonalLoop=1;endArrow=ERzeroToMany;endSize=8;endFill=0;dashed=0;dashPattern=6 4;startArrow=ERmandOne;startSize=9;endSize=10;" edge="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="615" y="216" />
+            <mxPoint as="targetPoint" x="615" y="310" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="33" parent="1" value="" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=17;fontColor=#18252D;strokeColor=#40535D;strokeWidth=2;edgeStyle=segmentEdgeStyle;rounded=0;jettySize=0;orthogonalLoop=1;endArrow=ERzeroToMany;endSize=8;endFill=0;dashed=0;dashPattern=6 4;startArrow=ERmandOne;startSize=9;endSize=10;" edge="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="375" y="391" />
+            <mxPoint as="targetPoint" x="492" y="391" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="34" parent="1" value="" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=17;fontColor=#18252D;strokeColor=#40535D;strokeWidth=2;edgeStyle=segmentEdgeStyle;rounded=0;jettySize=0;orthogonalLoop=1;endArrow=ERzeroToMany;endSize=8;endFill=0;dashed=0;dashPattern=6 4;startArrow=ERmandOne;startSize=9;endSize=10;" edge="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="819" y="216" />
+            <mxPoint as="targetPoint" x="1100" y="310" />
             <Array as="points">
-              <mxPoint x="624" y="173" />
-              <mxPoint x="624" y="237" />
-              <mxPoint x="1051" y="237" />
+              <mxPoint x="819" y="257" />
+              <mxPoint x="1100" y="257" />
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="edge-15" edge="1" parent="1" source="skill" style="fontFamily=Arial;fontColor=#18252D;strokeColor=#40535D;strokeWidth=1.6;noEdgeStyle=1;endArrow=none;startArrow=none;html=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;startArrow=ERmandOne;startFill=0;startSize=12;endArrow=ERzeroToMany;endFill=0;endSize=12;" target="junction">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="edge-16" edge="1" parent="1" source="vacancy" style="fontFamily=Arial;fontColor=#18252D;strokeColor=#40535D;strokeWidth=1.6;noEdgeStyle=1;endArrow=none;startArrow=none;html=0;exitX=0.5;exitY=1;entryX=0;entryY=0.55;startArrow=ERmandOne;startFill=0;startSize=12;endArrow=ERzeroToMany;endFill=0;endSize=12;" target="junction">
-          <mxGeometry relative="1" as="geometry">
-            <Array as="points">
-              <mxPoint x="145" y="587" />
-              <mxPoint x="634" y="587" />
-              <mxPoint x="634" y="556" />
-            </Array>
+        <mxCell id="35" parent="1" value="" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=17;fontColor=#18252D;strokeColor=#40535D;strokeWidth=2;edgeStyle=segmentEdgeStyle;rounded=0;jettySize=0;orthogonalLoop=1;endArrow=ERzeroToMany;endSize=8;endFill=0;dashed=0;dashPattern=6 4;startArrow=ERmandOne;startSize=9;endSize=10;" edge="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="175" y="537" />
+            <mxPoint as="targetPoint" x="175" y="638" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="text-17" parent="1" style="fontFamily=Arial;fontColor=#18252D;text;strokeColor=none;fillColor=none;html=0;fontSize=17;" value="PK — первичный ключ     FK — внешний ключ     AK — альтернативный ключ     ? — необязательный атрибут" vertex="1">
-          <mxGeometry height="32" width="953" x="140" y="615" as="geometry" />
+        <mxCell id="36" parent="1" value="" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=17;fontColor=#18252D;strokeColor=#40535D;strokeWidth=2;edgeStyle=segmentEdgeStyle;rounded=0;jettySize=0;orthogonalLoop=1;endArrow=ERzeroToMany;endSize=8;endFill=0;dashed=0;dashPattern=6 4;startArrow=ERmandOne;startSize=9;endSize=10;" edge="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="492" y="693" />
+            <mxPoint as="targetPoint" x="375" y="693" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="37" parent="1" value="PK — первичный ключ    ·    FK — внешний ключ    ·    AK — альтернативный ключ" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=17;fontColor=#18252D;strokeColor=#40535D;strokeWidth=2;text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=16;" vertex="1">
+          <mxGeometry as="geometry" x="30" y="0" width="1265" height="44" />
         </mxCell>
       </root>
     </mxGraphModel>
