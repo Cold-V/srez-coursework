@@ -1,0 +1,120 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" compressed="false">
+  <diagram id="model" name="Физическая схема: ключи и зависимости">
+    <mxGraphModel dx="1140" dy="650" grid="1" gridSize="10" page="1" pageScale="1" pageWidth="1340" pageHeight="690">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="vacancy_source" edge="1" parent="1" style="rounded=0;strokeColor=#37526a;strokeWidth=1.6;endArrow=none;endArrow=block;endFill=1;strokeWidth=2;">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="195" y="240" />
+            <mxPoint as="targetPoint" x="195" y="140" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="run_source" edge="1" parent="1" style="rounded=0;strokeColor=#37526a;strokeWidth=1.6;endArrow=none;endArrow=block;endFill=1;strokeWidth=2;">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="920" y="240" />
+            <Array as="points">
+              <mxPoint x="920" y="192" />
+              <mxPoint x="315" y="192" />
+            </Array>
+            <mxPoint as="targetPoint" x="315" y="140" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="run_account" edge="1" parent="1" style="rounded=0;strokeColor=#37526a;strokeWidth=1.6;endArrow=none;endArrow=block;endFill=1;strokeWidth=2;">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="1060" y="240" />
+            <mxPoint as="targetPoint" x="1060" y="140" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="vs_v" edge="1" parent="1" style="rounded=0;strokeColor=#37526a;strokeWidth=1.6;endArrow=none;endArrow=block;endFill=1;strokeWidth=2;">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="195" y="468" />
+            <mxPoint as="targetPoint" x="195" y="390" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="vs_s" edge="1" parent="1" style="rounded=0;strokeColor=#37526a;strokeWidth=1.6;endArrow=none;endArrow=block;endFill=1;strokeWidth=2;">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="195" y="580" />
+            <mxPoint as="targetPoint" x="195" y="660" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="vc_v" edge="1" parent="1" style="rounded=0;strokeColor=#37526a;strokeWidth=1.6;endArrow=none;endArrow=block;endFill=1;strokeWidth=2;">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="540" y="468" />
+            <Array as="points">
+              <mxPoint x="540" y="320" />
+            </Array>
+            <mxPoint as="targetPoint" x="355" y="320" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="vc_r" edge="1" parent="1" style="rounded=0;strokeColor=#37526a;strokeWidth=1.6;endArrow=none;endArrow=block;endFill=1;strokeWidth=2;">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="718" y="468" />
+            <Array as="points">
+              <mxPoint x="718" y="320" />
+            </Array>
+            <mxPoint as="targetPoint" x="890" y="320" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="issue_run" edge="1" parent="1" style="rounded=0;strokeColor=#37526a;strokeWidth=1.6;endArrow=none;endArrow=block;endFill=1;strokeWidth=2;">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="1050" y="468" />
+            <mxPoint as="targetPoint" x="1050" y="390" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="source" value="source" parent="1" vertex="1" style="fontFamily=Arial;fontColor=#172c40;fontSize=17;whiteSpace=wrap;html=0;shape=swimlane;startSize=35;rounded=0;horizontal=1;swimlaneFillColor=#ffffff;fillColor=#edf3f8;strokeColor=#37526a;strokeWidth=1.5;fontStyle=1;">
+          <mxGeometry as="geometry" x="35" y="25" width="320" height="115" />
+        </mxCell>
+        <mxCell id="source_fields" value="id bigint  PK&#10;code text  UNIQUE" parent="1" vertex="1" style="fontFamily=Arial;fontColor=#172c40;fontSize=17;whiteSpace=wrap;html=0;text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=17;">
+          <mxGeometry as="geometry" x="43" y="65" width="304" height="70" />
+        </mxCell>
+        <mxCell id="user_account" value="user_account" parent="1" vertex="1" style="fontFamily=Arial;fontColor=#172c40;fontSize=17;whiteSpace=wrap;html=0;shape=swimlane;startSize=35;rounded=0;horizontal=1;swimlaneFillColor=#ffffff;fillColor=#edf3f8;strokeColor=#37526a;strokeWidth=1.5;fontStyle=1;">
+          <mxGeometry as="geometry" x="890" y="25" width="320" height="115" />
+        </mxCell>
+        <mxCell id="user_account_fields" value="id bigint  PK&#10;username text  UNIQUE" parent="1" vertex="1" style="fontFamily=Arial;fontColor=#172c40;fontSize=17;whiteSpace=wrap;html=0;text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=17;">
+          <mxGeometry as="geometry" x="898" y="65" width="304" height="70" />
+        </mxCell>
+        <mxCell id="vacancy" value="vacancy" parent="1" vertex="1" style="fontFamily=Arial;fontColor=#172c40;fontSize=17;whiteSpace=wrap;html=0;shape=swimlane;startSize=35;rounded=0;horizontal=1;swimlaneFillColor=#ffffff;fillColor=#edf3f8;strokeColor=#37526a;strokeWidth=1.5;fontStyle=1;">
+          <mxGeometry as="geometry" x="35" y="240" width="320" height="150" />
+        </mxCell>
+        <mxCell id="vacancy_fields" value="id bigint  PK&#10;source_id bigint  FK&#10;UNIQUE (source_id, external_id)" parent="1" vertex="1" style="fontFamily=Arial;fontColor=#172c40;fontSize=17;whiteSpace=wrap;html=0;text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=17;">
+          <mxGeometry as="geometry" x="43" y="280" width="304" height="105" />
+        </mxCell>
+        <mxCell id="import_run" value="import_run" parent="1" vertex="1" style="fontFamily=Arial;fontColor=#172c40;fontSize=17;whiteSpace=wrap;html=0;shape=swimlane;startSize=35;rounded=0;horizontal=1;swimlaneFillColor=#ffffff;fillColor=#edf3f8;strokeColor=#37526a;strokeWidth=1.5;fontStyle=1;">
+          <mxGeometry as="geometry" x="890" y="240" width="320" height="150" />
+        </mxCell>
+        <mxCell id="import_run_fields" value="id bigint  PK&#10;source_id bigint  FK&#10;initiator_id bigint  FK" parent="1" vertex="1" style="fontFamily=Arial;fontColor=#172c40;fontSize=17;whiteSpace=wrap;html=0;text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=17;">
+          <mxGeometry as="geometry" x="898" y="280" width="304" height="105" />
+        </mxCell>
+        <mxCell id="vacancy_skill" value="vacancy_skill" parent="1" vertex="1" style="fontFamily=Arial;fontColor=#172c40;fontSize=17;whiteSpace=wrap;html=0;shape=swimlane;startSize=35;rounded=0;horizontal=1;swimlaneFillColor=#ffffff;fillColor=#edf3f8;strokeColor=#37526a;strokeWidth=1.5;fontStyle=1;">
+          <mxGeometry as="geometry" x="35" y="468" width="320" height="112" />
+        </mxCell>
+        <mxCell id="vacancy_skill_fields" value="vacancy_id bigint  PK, FK&#10;skill_id bigint  PK, FK" parent="1" vertex="1" style="fontFamily=Arial;fontColor=#172c40;fontSize=17;whiteSpace=wrap;html=0;text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=17;">
+          <mxGeometry as="geometry" x="43" y="508" width="304" height="67" />
+        </mxCell>
+        <mxCell id="vacancy_change" value="vacancy_change" parent="1" vertex="1" style="fontFamily=Arial;fontColor=#172c40;fontSize=17;whiteSpace=wrap;html=0;shape=swimlane;startSize=35;rounded=0;horizontal=1;swimlaneFillColor=#ffffff;fillColor=#edf3f8;strokeColor=#37526a;strokeWidth=1.5;fontStyle=1;">
+          <mxGeometry as="geometry" x="460" y="468" width="345" height="154" />
+        </mxCell>
+        <mxCell id="vacancy_change_fields" value="id bigint  PK&#10;(vacancy_id, source_id)  FK&#10;(run_id, source_id)  FK" parent="1" vertex="1" style="fontFamily=Arial;fontColor=#172c40;fontSize=17;whiteSpace=wrap;html=0;text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=17;">
+          <mxGeometry as="geometry" x="468" y="508" width="329" height="109" />
+        </mxCell>
+        <mxCell id="import_issue" value="import_issue" parent="1" vertex="1" style="fontFamily=Arial;fontColor=#172c40;fontSize=17;whiteSpace=wrap;html=0;shape=swimlane;startSize=35;rounded=0;horizontal=1;swimlaneFillColor=#ffffff;fillColor=#edf3f8;strokeColor=#37526a;strokeWidth=1.5;fontStyle=1;">
+          <mxGeometry as="geometry" x="890" y="468" width="320" height="112" />
+        </mxCell>
+        <mxCell id="import_issue_fields" value="id bigint  PK&#10;run_id bigint  FK" parent="1" vertex="1" style="fontFamily=Arial;fontColor=#172c40;fontSize=17;whiteSpace=wrap;html=0;text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=17;">
+          <mxGeometry as="geometry" x="898" y="508" width="304" height="67" />
+        </mxCell>
+        <mxCell id="skill" value="skill" parent="1" vertex="1" style="fontFamily=Arial;fontColor=#172c40;fontSize=17;whiteSpace=wrap;html=0;shape=swimlane;startSize=35;rounded=0;horizontal=1;swimlaneFillColor=#ffffff;fillColor=#edf3f8;strokeColor=#37526a;strokeWidth=1.5;fontStyle=1;">
+          <mxGeometry as="geometry" x="35" y="660" width="320" height="112" />
+        </mxCell>
+        <mxCell id="skill_fields" value="id bigint  PK&#10;name text  UNIQUE" parent="1" vertex="1" style="fontFamily=Arial;fontColor=#172c40;fontSize=17;whiteSpace=wrap;html=0;text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=17;">
+          <mxGeometry as="geometry" x="43" y="700" width="304" height="67" />
+        </mxCell>
+        <mxCell id="key" value="Стрелка направлена от внешнего ключа к родительской таблице.&#10;PK — первичный ключ, FK — внешний ключ. Показаны ключевые поля." parent="1" vertex="1" style="fontFamily=Arial;fontColor=#172c40;fontSize=17;whiteSpace=wrap;html=0;text;strokeColor=none;fillColor=none;align=left;fontSize=17;">
+          <mxGeometry as="geometry" x="435" y="666" width="750" height="76" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

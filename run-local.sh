@@ -86,7 +86,7 @@ export PGUSER=srez_web
 cd "$root/app"
 if [ "$mode" = demo ]; then
     if [ "${SREZ_PASSWORD_WAS_SET:-no}" = no ]; then
-        printf 'Одноразовый пароль оператора: %s\n' "$SREZ_DEMO_PASSWORD"
+        printf 'Пароль оператора на текущий запуск: %s\n' "$SREZ_DEMO_PASSWORD"
     fi
     printf 'Интерфейс: http://127.0.0.1:%s/\n' "$port"
     "$python" -B -m django runserver "127.0.0.1:$port" --insecure --noreload &

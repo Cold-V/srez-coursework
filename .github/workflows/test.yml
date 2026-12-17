@@ -1,0 +1,31 @@
+name: Coursework checks
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Set up PostgreSQL and Chromium
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y postgresql-common
+          sudo /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -y
+          sudo apt-get install -y postgresql-17
+          echo /usr/lib/postgresql/17/bin >> "$GITHUB_PATH"
+          python -m pip install -r app/requirements.txt -r tests/requirements.txt
+          python -m playwright install --with-deps chromium
+      - name: Run SQL and browser tests
+        env:
+          SREZ_PYTHON: python
+        run: sh run-local.sh test
